@@ -364,12 +364,12 @@ mod tests {
     fn prefix_and_case_lookalikes_are_not_stable_overlaps() {
         let fixture = Fixture::new();
         for platform in [Platform::Windows, Platform::Linux, Platform::Mac] {
-            // `AddDesignBackups` only starts with the stable folder's name.
-            assert!(fixture.check(platform, &fixture.home().join("Library/Application Support/AddDesignBackups/nightly")).is_ok());
+            // `ADD DesignBackups` only starts with the stable folder's name.
+            assert!(fixture.check(platform, &fixture.home().join("Library/Application Support/ADD DesignBackups/nightly")).is_ok());
             assert!(fixture.check(platform, &fixture.root.join("data-craft/nightly")).is_ok());
         }
         // Case folding differs by platform: Windows and macOS fold, Linux does not.
-        let folded = fixture.root.join("roaming/add-design");
+        let folded = fixture.root.join("roaming/add design");
         assert!(fixture.check(Platform::Windows, &folded).is_err());
         assert!(fixture.check(Platform::Linux, &folded).is_ok(), "a different case is a different Linux path");
     }
