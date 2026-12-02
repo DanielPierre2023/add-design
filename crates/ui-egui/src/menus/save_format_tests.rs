@@ -8,16 +8,16 @@ use crate::DesignApp;
 
 #[test]
 fn choosing_idml_makes_save_suggest_and_write_idml() {
-    let mut app = DesignApp::new(designcraft_engine::Session::new(), crate::Services::default());
+    let mut app = DesignApp::new(add_design_engine::Session::new(), crate::Services::default());
     app.run("file.new", json!({"title": "Brochure"})).unwrap();
     app.run("frame.create", json!({"rect": [72, 72, 400, 200], "content": "text", "text": "Hello"})).unwrap();
     // Preferences › File Handling: InDesign Markup.
     app.run("app.preferences", json!({})).unwrap();
     let d = app.ui.dialog.as_mut().unwrap();
-    assert_eq!(d.fields["saveFormat"], "designcraft", "DesignCraft's own format by default");
+    assert_eq!(d.fields["saveFormat"], "designcraft", "ADD Design's own format by default");
     d.fields.insert("saveFormat".into(), json!("idml"));
     crate::dialogs::confirm(&mut app).unwrap();
-    assert_eq!(app.session.prefs.save_format, designcraft_engine::SaveFormat::Idml);
+    assert_eq!(app.session.prefs.save_format, add_design_engine::SaveFormat::Idml);
     // Save: the dialog suggests a .idml name; a name typed without an extension gets .idml.
     let dir = tempfile::tempdir().unwrap();
     let typed = dir.path().join("Brochure").to_string_lossy().to_string();
@@ -32,9 +32,9 @@ fn choosing_idml_makes_save_suggest_and_write_idml() {
     app.settle_dialogs();
     assert_eq!(*suggested.lock().unwrap(), "Brochure.idml");
     let path = dir.path().join("Brochure.idml");
-    assert!(designcraft_idml::is_idml(&std::fs::read(&path).unwrap()));
+    assert!(add_design_idml::is_idml(&std::fs::read(&path).unwrap()));
     assert_eq!(app.session.active().unwrap().path.as_deref(), Some(path.to_str().unwrap()));
-    // Back to DesignCraft's format: Save As suggests .designcraft again.
+    // Back to ADD Design's format: Save As suggests .designcraft again.
     app.run("app.preferences", json!({})).unwrap();
     let d = app.ui.dialog.as_mut().unwrap();
     assert_eq!(d.fields["saveFormat"], "idml", "the dialog shows the current choice");
@@ -71,7 +71,7 @@ fn a_download_save_follows_the_save_format() {
         // The title is a path in the temporary folder: on the desktop, marking the download
         // saved writes there too.
         let title = dir.path().join("Brochure").to_string_lossy().to_string();
-        let mut app = DesignApp::new(designcraft_engine::Session::new(), crate::Services::default());
+        let mut app = DesignApp::new(add_design_engine::Session::new(), crate::Services::default());
         let got: Arc<Mutex<Vec<(String, Vec<u8>)>>> = Arc::default();
         let sink = got.clone();
         app.services.download = Some(Box::new(move |name: &str, bytes: &[u8]| {
@@ -85,7 +85,7 @@ fn a_download_save_follows_the_save_format() {
         let got = got.lock().unwrap();
         let [(name, bytes)] = got.as_slice() else { panic!("one download: {:?}", got.len()) };
         assert!(name.ends_with(&format!("Brochure.{ext}")), "{name}");
-        assert_eq!(designcraft_idml::is_idml(bytes), format == "idml", "{format}");
+        assert_eq!(add_design_idml::is_idml(bytes), format == "idml", "{format}");
         assert!(!app.session.active().unwrap().is_dirty(), "the document counts as saved");
     }
 }
@@ -109,7 +109,7 @@ fn document_with_a_note(app: &mut DesignApp, title: &str) {
 #[test]
 fn a_deferred_idml_save_uses_its_original_document() {
     let dir = tempfile::tempdir().unwrap();
-    let mut app = DesignApp::new(designcraft_engine::Session::new(), crate::Services::default());
+    let mut app = DesignApp::new(add_design_engine::Session::new(), crate::Services::default());
     document_with_a_note(&mut app, "Original");
     let original = app.session.active().unwrap().uid;
     let path = dir.path().join("Original.idml");
@@ -127,7 +127,7 @@ fn a_deferred_idml_save_uses_its_original_document() {
 #[test]
 fn a_deferred_idml_save_rejects_a_closed_original_document() {
     let dir = tempfile::tempdir().unwrap();
-    let mut app = DesignApp::new(designcraft_engine::Session::new(), crate::Services::default());
+    let mut app = DesignApp::new(add_design_engine::Session::new(), crate::Services::default());
     document_with_a_note(&mut app, "Original");
     let path = dir.path().join("Original.idml");
     app.run("app.saveDialog", json!({"path": path.to_string_lossy()})).unwrap();
@@ -141,12 +141,12 @@ fn a_deferred_idml_save_rejects_a_closed_original_document() {
 }
 
 /// CodeRabbit on #1105: a save as IDML that would lose editorial notes asks first. Cancel saves
-/// nothing; Save Anyway writes the IDML; Save as DesignCraft… asks where and writes DesignCraft's
+/// nothing; Save Anyway writes the IDML; Save as ADD Design… asks where and writes ADD Design's
 /// format instead, which keeps the notes.
 #[test]
 fn an_idml_save_that_would_lose_notes_asks_first() {
     let dir = tempfile::tempdir().unwrap();
-    let mut app = DesignApp::new(designcraft_engine::Session::new(), crate::Services::default());
+    let mut app = DesignApp::new(add_design_engine::Session::new(), crate::Services::default());
     app.run("prefs.set", json!({"saveFormat": "idml"})).unwrap();
     document_with_a_note(&mut app, "Notes");
     let idml = dir.path().join("Notes.idml");
@@ -166,23 +166,23 @@ fn an_idml_save_that_would_lose_notes_asks_first() {
     app.run("app.save", json!({})).unwrap();
     app.settle_dialogs();
     crate::dialogs::confirm(&mut app).unwrap();
-    assert!(designcraft_idml::is_idml(&std::fs::read(&idml).unwrap()));
+    assert!(add_design_idml::is_idml(&std::fs::read(&idml).unwrap()));
     assert!(!app.session.active().unwrap().is_dirty());
     assert_eq!(app.session.active().unwrap().path.as_deref(), Some(idml.to_str().unwrap()));
 
-    // ⌘S to its own IDML file asks again; Save as DesignCraft… saves as DesignCraft instead.
+    // ⌘S to its own IDML file asks again; Save as ADD Design… saves as ADD Design instead.
     app.run("note.new", json!({"text": "And this"})).unwrap();
     let before = std::fs::read(&idml).unwrap();
     let native = dir.path().join("Notes.designcraft");
     answer_with(&mut app, &native);
     app.run("app.save", json!({})).unwrap();
     assert_eq!(app.ui.dialog.as_ref().map(|d| d.id.as_str()), Some("idmlLoss"));
-    app.ui.dialog.as_mut().unwrap().fields.insert("asDesigncraft".into(), json!(true));
+    app.ui.dialog.as_mut().unwrap().fields.insert("asAddDesign".into(), json!(true));
     crate::dialogs::confirm(&mut app).unwrap();
     app.settle_dialogs();
     assert_eq!(std::fs::read(&idml).unwrap(), before, "the IDML file is untouched");
     let saved = std::fs::read(&native).unwrap();
-    assert!(!designcraft_idml::is_idml(&saved));
+    assert!(!add_design_idml::is_idml(&saved));
     assert_eq!(app.session.active().unwrap().path.as_deref(), Some(native.to_str().unwrap()));
     assert!(!app.session.active().unwrap().is_dirty());
 
@@ -194,13 +194,13 @@ fn an_idml_save_that_would_lose_notes_asks_first() {
     assert!(!copy.exists());
 }
 
-/// In a browser, the download asks the same question; Save as DesignCraft… downloads DesignCraft's
+/// In a browser, the download asks the same question; Save as ADD Design… downloads ADD Design's
 /// format.
 #[test]
 fn a_download_that_would_lose_notes_asks_first() {
     let dir = tempfile::tempdir().unwrap();
     let title = dir.path().join("Notes").to_string_lossy().to_string();
-    let mut app = DesignApp::new(designcraft_engine::Session::new(), crate::Services::default());
+    let mut app = DesignApp::new(add_design_engine::Session::new(), crate::Services::default());
     let got: Arc<Mutex<Vec<(String, Vec<u8>)>>> = Arc::default();
     let sink = got.clone();
     app.services.download = Some(Box::new(move |name: &str, bytes: &[u8]| {
@@ -211,12 +211,12 @@ fn a_download_that_would_lose_notes_asks_first() {
     document_with_a_note(&mut app, &title);
     app.run("app.save", json!({})).unwrap();
     assert!(got.lock().unwrap().is_empty(), "nothing downloaded before the answer");
-    app.ui.dialog.as_mut().unwrap().fields.insert("asDesigncraft".into(), json!(true));
+    app.ui.dialog.as_mut().unwrap().fields.insert("asAddDesign".into(), json!(true));
     crate::dialogs::confirm(&mut app).unwrap();
     let got = got.lock().unwrap();
     let [(name, bytes)] = got.as_slice() else { panic!("one download: {:?}", got.len()) };
     assert!(name.ends_with("Notes.designcraft"), "{name}");
-    assert!(!designcraft_idml::is_idml(bytes));
+    assert!(!add_design_idml::is_idml(bytes));
     assert!(!app.session.active().unwrap().is_dirty());
 }
 
@@ -226,7 +226,7 @@ fn a_download_that_would_lose_notes_asks_first() {
 #[test]
 fn dont_ask_again_holds_for_the_document_in_this_session() {
     let dir = tempfile::tempdir().unwrap();
-    let mut app = DesignApp::new(designcraft_engine::Session::new(), crate::Services::default());
+    let mut app = DesignApp::new(add_design_engine::Session::new(), crate::Services::default());
     document_with_a_note(&mut app, "Notes");
     let idml = dir.path().join("Notes.idml");
     // Not ticked: asked again next time.
@@ -235,10 +235,10 @@ fn dont_ask_again_holds_for_the_document_in_this_session() {
     crate::dialogs::confirm(&mut app).unwrap();
     app.run("note.new", json!({"text": "Two"})).unwrap();
     app.run("app.save", json!({})).unwrap();
-    // Ticked, but Save as DesignCraft… chosen: it doesn't count.
+    // Ticked, but Save as ADD Design… chosen: it doesn't count.
     let d = app.ui.dialog.as_mut().expect("asked again");
     d.fields.insert("dontAskAgain".into(), json!(true));
-    d.fields.insert("asDesigncraft".into(), json!(true));
+    d.fields.insert("asAddDesign".into(), json!(true));
     answer_with(&mut app, &dir.path().join("Notes.designcraft"));
     crate::dialogs::confirm(&mut app).unwrap();
     app.settle_dialogs();
@@ -250,7 +250,7 @@ fn dont_ask_again_holds_for_the_document_in_this_session() {
     app.run("app.save", json!({})).unwrap();
     assert!(app.ui.dialog.is_none(), "not asked again");
     assert!(!app.session.active().unwrap().is_dirty(), "saved as IDML");
-    assert!(designcraft_idml::is_idml(&std::fs::read(&idml).unwrap()));
+    assert!(add_design_idml::is_idml(&std::fs::read(&idml).unwrap()));
     // Another document is still asked about.
     document_with_a_note(&mut app, "Other");
     app.run("app.saveDialog", json!({"path": dir.path().join("Other.idml").to_string_lossy()})).unwrap();

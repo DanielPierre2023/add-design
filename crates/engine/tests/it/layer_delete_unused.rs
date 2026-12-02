@@ -2,9 +2,9 @@
 
 use std::sync::Arc;
 
-use designcraft_doc::{AnchoredObject, Document, ItemId, LayerId, Story, StoryId, Table};
-use designcraft_engine::Session;
-use designcraft_render::Renderer;
+use add_design_doc::{AnchoredObject, Document, ItemId, LayerId, Story, StoryId, Table};
+use add_design_engine::Session;
+use add_design_render::Renderer;
 use serde_json::json;
 
 fn new_session() -> Session {
@@ -112,7 +112,7 @@ fn layers_used_only_by_anchored_objects_are_kept() {
     assert!(d.layer(nested_layer).is_some(), "the nested anchored object's layer is in use");
     assert!(d.layer(unused).is_none(), "a layer nothing is on still goes");
     assert_every_object_on_a_live_layer(&d);
-    let reopened = designcraft_format::load(&designcraft_format::save(&d).unwrap()).unwrap();
+    let reopened = add_design_format::load(&add_design_format::save(&d).unwrap()).unwrap();
     assert_every_object_on_a_live_layer(&reopened);
 }
 

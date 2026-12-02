@@ -8,8 +8,8 @@ repair/remove, and explicit install/uninstall/repair success, cancellation and f
 Regenerate or check from a sibling craft-libs checkout:
 
 ```sh
-cargo run --locked -p craft-installer -- --write --app designcraft ../designcraft/packaging/windows/installer-ui.wxs
-cargo run --locked -p craft-installer -- --check --app designcraft ../designcraft/packaging/windows/installer-ui.wxs
+cargo run --locked -p craft-installer -- --write --app add-design ../add-design/packaging/windows/installer-ui.wxs
+cargo run --locked -p craft-installer -- --check --app add-design ../add-design/packaging/windows/installer-ui.wxs
 ```
 
 Edit the shared templates/profile and regenerate; avoid editing this snapshot by hand. The
@@ -30,5 +30,5 @@ including the completion screen. Its quiet command and direct `/qn`, `/qb`, `/pa
 remain unattended. The main feature references `CraftInstallerSettings`; the shared snapshot
 owns this registration and hides the native MSI entry while retaining MSI repair/upgrade APIs.
 
-The Settings display name appends `(Craft Apps)` for compatibility with older Launchers; the
+The Settings display name appends `(ADD Apps)` (upstream: `(Craft Apps)`) so it stays distinct from the native MSI name; the
 hidden native MSI name stays unchanged. Existing ARP Modify policy is retained explicitly.

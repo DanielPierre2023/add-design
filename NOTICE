@@ -1,11 +1,21 @@
-DesignCraft
-Copyright (c) 2026 ArtCraft Team and the DesignCraft contributors.
+ADD Design
+Copyright (c) 2026 ADD Individual Solutions Ltd (modifications).
+
+ADD Design is a modified version of DesignCraft (https://github.com/storytold/designcraft).
+DesignCraft: Copyright (c) 2026 ArtCraft Team and the DesignCraft contributors.
+Changes by ADD Individual Solutions Ltd: renamed the product and its programs, folders and
+identifiers to ADD Design (the .designcraft document format, defined by the shared craft-libs
+format library, is unchanged); replaced the app icon with the ADD brand mark; removed the ArtCraft
+brand assets, mark and community links; added a Romanian interface translation; replaced the
+build workflows.
+ADD Design is not made or endorsed by the ArtCraft Team.
+
 Licensed under the MIT License or the Apache License, Version 2.0, at your option
 (LICENSE-MIT, LICENSE-APACHE).
 
-The ArtCraft name, wordmark and logos in docs/brand/ are trademarks of the ArtCraft Team. They are
-not open source and are not covered by the license above; their terms are in
-docs/brand/LICENSE-brand.txt.
+The ADD app icon (assets/app-icon/add-design.svg and its renders) draws its letters from Fraunces
+ExtraBold, Copyright 2020 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces),
+SIL Open Font License 1.1, as outlines; no font file is bundled. See assets/app-icon/LICENSE.txt.
 
 Third-party material
 
@@ -187,9 +197,10 @@ No Adobe icons, images or artwork are included.
 PDF backend source
 
 The patched hayro 0.7.1, hayro-interpret 0.7.0, hayro-syntax 0.7.2, hayro-jbig2 0.3.0,
-hayro-cmap 0.1.0 and hayro-postscript 0.1.0 are fetched from
+hayro-cmap 0.1.0 and hayro-postscript 0.1.0 come from
 https://github.com/storytold/craft-libs at revision
-30a568b97fa2927d2217f98ba9c799bc76102144. The first four source snapshots were transferred
+30a568b97fa2927d2217f98ba9c799bc76102144 (ADD Design fetches craft-libs from its fork,
+https://github.com/DanielPierre2023/craft-libs, at the same revisions as upstream). The first four source snapshots were transferred
 from https://github.com/storytold/pdfcraft at revision
 7437bde378f43856eada40af25b983812e615e8a and re-synced to revision
 ec0a965074f376a5bf610435948e4e5184bf3299, and hayro-cmap at revision

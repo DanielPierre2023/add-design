@@ -1,24 +1,24 @@
 [package]
-name = "designcraft-render"
+name = "add-design-render"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "DesignCraft renderer: vello_cpu software rasterizer for canvas and exports"
+description = "ADD Design renderer: vello_cpu software rasterizer for canvas and exports"
 
 [lints]
 workspace = true
 
 [dependencies]
-designcraft-geom = { workspace = true }
-designcraft-color = { workspace = true }
-designcraft-doc = { workspace = true }
-designcraft-fonts = { workspace = true }
-designcraft-compose = { workspace = true }
+add-design-geom = { workspace = true }
+add-design-color = { workspace = true }
+add-design-doc = { workspace = true }
+add-design-fonts = { workspace = true }
+add-design-compose = { workspace = true }
 vello_cpu = { workspace = true }
 vello_common = { workspace = true }
 bytemuck = { workspace = true }
 craft-pdf = { workspace = true, features = ["raster"] }
-designcraft-images = { workspace = true }
+add-design-images = { workspace = true }
 log = { workspace = true }
 thiserror = { workspace = true }
 serde = { workspace = true }

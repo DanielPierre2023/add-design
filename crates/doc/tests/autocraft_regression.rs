@@ -1,5 +1,5 @@
-use designcraft_doc::Styles;
-use designcraft_doc::mojikumi::{Rules, class};
+use add_design_doc::Styles;
+use add_design_doc::mojikumi::{Rules, class};
 
 #[test]
 fn middle_dot_keeps_quarter_em_beside_untrimmed_bracket() {

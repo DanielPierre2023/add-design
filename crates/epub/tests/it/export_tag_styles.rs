@@ -1,9 +1,9 @@
 use std::io::{Cursor, Read};
 
-use designcraft_doc::build::NewDocument;
-use designcraft_doc::geom::Rect;
-use designcraft_doc::{Align, CharAttrs, CharacterStyle, Document, ExportTag, ParaAttrs, ParaFormat, ParagraphStyle, SpreadRef, story};
-use designcraft_epub::{EpubOptions, HtmlOptions, export_epub, export_html};
+use add_design_doc::build::NewDocument;
+use add_design_doc::geom::Rect;
+use add_design_doc::{Align, CharAttrs, CharacterStyle, Document, ExportTag, ParaAttrs, ParaFormat, ParagraphStyle, SpreadRef, story};
+use add_design_epub::{EpubOptions, HtmlOptions, export_epub, export_html};
 
 fn fixture() -> Document {
     let mut doc = Document::new(&NewDocument::default());

@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# Build and package DesignCraft for Linux (<arch> is x86_64 or aarch64, or riscv64 when cross-compiling):
+# Build and package ADD Design for Linux (<arch> is x86_64 or aarch64, or riscv64 when cross-compiling):
 #
-#   $DIST/designcraft-<version>-linux-<arch>.AppImage  any distro with glibc >= the build host's
-#   $DIST/designcraft-<version>-linux-<arch>.AppImage.zsync  delta updates (needs zsyncmake)
-#   $DIST/designcraft-<version>-linux-<arch>.deb       Debian, Ubuntu, Mint, Pop!_OS, ...
-#   $DIST/designcraft-<version>-linux-<arch>.rpm       Fedora, openSUSE, RHEL, ...
-#   $DIST/designcraft-<version>-linux-<arch>.tar.gz    plain FHS-style tree (bin/, share/)
+#   $DIST/add-design-<version>-linux-<arch>.AppImage  any distro with glibc >= the build host's
+#   $DIST/add-design-<version>-linux-<arch>.AppImage.zsync  delta updates (needs zsyncmake)
+#   $DIST/add-design-<version>-linux-<arch>.deb       Debian, Ubuntu, Mint, Pop!_OS, ...
+#   $DIST/add-design-<version>-linux-<arch>.rpm       Fedora, openSUSE, RHEL, ...
+#   $DIST/add-design-<version>-linux-<arch>.tar.gz    plain FHS-style tree (bin/, share/)
 #
 # The Arch package (.pkg.tar.zst) is not built here. The release workflow builds it with
 # craft-common-actions/actions/arch-package from this script's tarball, which names it after the
-# .desktop bundle id (ai.storyteller.designcraft, not designcraft, so an AUR helper does not claim
+# .desktop bundle id (com.addindividualsolutions.add-design, not add-design, so an AUR helper does not claim
 # it) and declares provides/conflicts against the AUR packages. Building a second one here under
 # the same asset name is what made the published package depend on upload order.
 #
@@ -23,7 +23,7 @@ set -euo pipefail
 # shellcheck source=../env.sh
 . "$(dirname "${BASH_SOURCE[0]}")/../env.sh"
 HERE="$ROOT/packaging/linux"
-APP_ID=ai.storyteller.designcraft
+APP_ID=com.addindividualsolutions.add-design
 
 SKIP_BUILD=0
 FORMATS="appimage deb rpm tar"
@@ -49,21 +49,22 @@ case "$ARCH" in
   aarch64 | arm64) ARCH=aarch64; DEB_ARCH=arm64 ;;
   *) echo "unsupported architecture $ARCH" >&2; exit 2 ;;
 esac
-export DESIGNCRAFT_MAINTAINER="${DESIGNCRAFT_MAINTAINER:-DesignCraft maintainers <designcraft@storyteller.ai>}"
+# No public e-mail address is published for ADD Design yet; set ADD_DESIGN_MAINTAINER="Name <address>" for a Debian-policy maintainer field.
+export ADD_DESIGN_MAINTAINER="${ADD_DESIGN_MAINTAINER:-ADD Individual Solutions Ltd}"
 IS_NIGHTLY=0
-if [[ "${DESIGNCRAFT_BUILD_CHANNEL:-}" == nightly-v1 || "$VERSION" == *-nightly* ]]; then
+if [[ "${ADD_DESIGN_BUILD_CHANNEL:-}" == nightly-v1 || "$VERSION" == *-nightly* ]]; then
   IS_NIGHTLY=1
-  export DESIGNCRAFT_BUILD_CHANNEL=nightly-v1
-  export DESIGNCRAFT_OVERRIDE_VERSION="$VERSION"
+  export ADD_DESIGN_BUILD_CHANNEL=nightly-v1
+  export ADD_DESIGN_OVERRIDE_VERSION="$VERSION"
 fi
-BASENAME="designcraft-$VERSION-linux-$ARCH"
+BASENAME="add-design-$VERSION-linux-$ARCH"
 
 if [[ -n "$ARCH_TAR_DIR" && "$IS_NIGHTLY" != 1 ]]; then
   echo "error: --arch-tar-dir is only for Nightly builds" >&2
   exit 2
 fi
 
-echo "==> DesignCraft $VERSION for Linux $ARCH ($FORMATS, channel=${DESIGNCRAFT_BUILD_CHANNEL:-stable})"
+echo "==> ADD Design $VERSION for Linux $ARCH ($FORMATS, channel=${ADD_DESIGN_BUILD_CHANNEL:-stable})"
 
 has() {
   local fmt="$1"
@@ -77,9 +78,9 @@ fi
 
 if [[ "$SKIP_BUILD" = 0 ]]; then
   if [[ -n "${CROSS_TARGET:-}" ]]; then
-    (cd "$ROOT" && cargo build --release --locked -p designcraft -p designcraft-cli --target "$CROSS_TARGET")
+    (cd "$ROOT" && cargo build --release --locked -p add-design -p add-design-cli --target "$CROSS_TARGET")
   else
-    (cd "$ROOT" && cargo build --release --locked -p designcraft -p designcraft-cli)
+    (cd "$ROOT" && cargo build --release --locked -p add-design -p add-design-cli)
   fi
 fi
 BIN="$CARGO_TARGET_DIR/${CROSS_TARGET:+$CROSS_TARGET/}release"
@@ -88,24 +89,24 @@ STAGE="$WORK/root"
 rm -rf "$WORK"
 
 # ---- stage an FHS tree (shared by every format) -------------------------------------------------
-install -Dm755 "$BIN/designcraft" "$STAGE/usr/bin/designcraft"
-install -Dm755 "$BIN/designcraft-cli" "$STAGE/usr/bin/designcraft-cli"
-"${CROSS_COMPILE:-}strip" "$STAGE/usr/bin/designcraft" "$STAGE/usr/bin/designcraft-cli" 2>/dev/null || true
+install -Dm755 "$BIN/add-design" "$STAGE/usr/bin/add-design"
+install -Dm755 "$BIN/add-design-cli" "$STAGE/usr/bin/add-design-cli"
+"${CROSS_COMPILE:-}strip" "$STAGE/usr/bin/add-design" "$STAGE/usr/bin/add-design-cli" 2>/dev/null || true
 install -Dm644 "$HERE/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
 if [[ "$IS_NIGHTLY" = 1 ]]; then
-  sed -e 's|^StartupWMClass=.*|StartupWMClass=ai.storyteller.designcraft.nightly-v1|' \
+  sed -e 's|^StartupWMClass=.*|StartupWMClass=com.addindividualsolutions.add-design.nightly-v1|' \
       "$STAGE/usr/share/applications/$APP_ID.desktop" >"$STAGE/usr/share/applications/$APP_ID.desktop.tmp"
   mv "$STAGE/usr/share/applications/$APP_ID.desktop.tmp" "$STAGE/usr/share/applications/$APP_ID.desktop"
 fi
 install -Dm644 "$HERE/$APP_ID.mime.xml" "$STAGE/usr/share/mime/packages/$APP_ID.xml"
 install -Dm644 "$HERE/$APP_ID.thumbnailer" "$STAGE/usr/share/thumbnailers/$APP_ID.thumbnailer"
 mkdir -p "$STAGE/usr/share/metainfo"
-sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$DESIGNCRAFT_BUILD_DATE/g" \
+sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$ADD_DESIGN_BUILD_DATE/g" \
   "$HERE/$APP_ID.metainfo.xml.in" >"$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
 mkdir -p "$STAGE/usr/share/icons"
 cp -R "$ROOT/assets/app-icon/hicolor" "$STAGE/usr/share/icons/"
-mkdir -p "$STAGE/usr/share/doc/designcraft"
-copy_docs "$STAGE/usr/share/doc/designcraft"
+mkdir -p "$STAGE/usr/share/doc/add-design"
+copy_docs "$STAGE/usr/share/doc/add-design"
 
 if command -v desktop-file-validate >/dev/null; then
   desktop-file-validate "$STAGE/usr/share/applications/$APP_ID.desktop"
@@ -139,24 +140,24 @@ if has deb || has rpm; then
   export VERSION
   export NFPM_ARCH="$DEB_ARCH"
   NFPM_STAGE="$STAGE"
-  export NFPM_NAME="designcraft"
-  export NFPM_BIN="designcraft"
-  export NFPM_CLI="designcraft-cli"
+  export NFPM_NAME="add-design"
+  export NFPM_BIN="add-design"
+  export NFPM_CLI="add-design-cli"
   if [[ "$IS_NIGHTLY" = 1 ]]; then
     NIGHTLY_DESK_ID="$APP_ID.nightly-v1"
-    export NFPM_NAME="designcraft-nightly"
-    export NFPM_BIN="designcraft-nightly"
-    export NFPM_CLI="designcraft-nightly-cli"
+    export NFPM_NAME="add-design-nightly"
+    export NFPM_BIN="add-design-nightly"
+    export NFPM_CLI="add-design-nightly-cli"
     NFPM_STAGE="$WORK/nfpm-root"
     rm -rf "$NFPM_STAGE"
     cp -R "$STAGE" "$NFPM_STAGE"
-    install -Dm755 "$NFPM_STAGE/usr/bin/designcraft" "$NFPM_STAGE/usr/lib/designcraft-nightly/designcraft"
+    install -Dm755 "$NFPM_STAGE/usr/bin/add-design" "$NFPM_STAGE/usr/lib/add-design-nightly/add-design"
     cat >"$NFPM_STAGE/usr/bin/$NFPM_BIN" <<'WRAPPER'
 #!/bin/sh
 # Start the compiled nightly-v1 flavor. Its profile is the Launcher's protocol (the app refuses a
-# DESIGNCRAFT_CONFIG_DIR override), so this wrapper passes the same pair the Launcher will.
+# ADD_DESIGN_CONFIG_DIR override), so this wrapper passes the same pair the Launcher will.
 set -eu
-real_bin=/usr/lib/designcraft-nightly/designcraft
+real_bin=/usr/lib/add-design-nightly/add-design
 if [ "${1:-}" = "--launch-profile" ] || [ "${1:-}" = "--profile-root" ]; then
   # The Launcher already supplied the protocol: pass its command line through untouched.
   exec "$real_bin" "$@"
@@ -164,7 +165,7 @@ fi
 if [ "${1:-}" = "--version" ] || [ "${1:-}" = "-V" ]; then
   exec "$real_bin" "$@"
 fi
-profile_root="${XDG_DATA_HOME:-${HOME:?HOME is required}/.local/share}/designcraft-nightly"
+profile_root="${XDG_DATA_HOME:-${HOME:?HOME is required}/.local/share}/add-design-nightly"
 if [ "${1:-}" = "--" ]; then
   # The caller's own separator stays the only one.
   exec "$real_bin" --launch-profile nightly-v1 --profile-root "$profile_root" "$@"
@@ -172,25 +173,25 @@ fi
 exec "$real_bin" --launch-profile nightly-v1 --profile-root "$profile_root" -- "$@"
 WRAPPER
     chmod 755 "$NFPM_STAGE/usr/bin/$NFPM_BIN"
-    rm -f "$NFPM_STAGE/usr/bin/designcraft"
-    mv "$NFPM_STAGE/usr/bin/designcraft-cli" "$NFPM_STAGE/usr/bin/$NFPM_CLI"
-    mv "$NFPM_STAGE/usr/share/doc/designcraft" "$NFPM_STAGE/usr/share/doc/$NFPM_NAME"
-    sed -e "s#^Exec=designcraft\([[:space:]]\|$\)#Exec=$NFPM_BIN\1#" \
-        -e "s|^TryExec=designcraft$|TryExec=$NFPM_BIN|" \
+    rm -f "$NFPM_STAGE/usr/bin/add-design"
+    mv "$NFPM_STAGE/usr/bin/add-design-cli" "$NFPM_STAGE/usr/bin/$NFPM_CLI"
+    mv "$NFPM_STAGE/usr/share/doc/add-design" "$NFPM_STAGE/usr/share/doc/$NFPM_NAME"
+    sed -e "s#^Exec=add-design\([[:space:]]\|$\)#Exec=$NFPM_BIN\1#" \
+        -e "s|^TryExec=add-design$|TryExec=$NFPM_BIN|" \
         -e "s|^Icon=$APP_ID$|Icon=$NIGHTLY_DESK_ID|" \
-        -e "s|^Name=DesignCraft$|Name=DesignCraft Nightly|" \
+        -e "s|^Name=ADD Design$|Name=ADD Design Nightly|" \
         -e '/^MimeType=/d' \
         "$NFPM_STAGE/usr/share/applications/$APP_ID.desktop" >"$NFPM_STAGE/usr/share/applications/$NIGHTLY_DESK_ID.desktop"
     rm -f "$NFPM_STAGE/usr/share/applications/$APP_ID.desktop"
     sed -e "s|<id>$APP_ID</id>|<id>$NIGHTLY_DESK_ID</id>|g" \
-        -e "s|<name>DesignCraft</name>|<name>DesignCraft Nightly</name>|g" \
+        -e "s|<name>ADD Design</name>|<name>ADD Design Nightly</name>|g" \
         -e "s|<launchable type=\"desktop-id\">$APP_ID.desktop</launchable>|<launchable type=\"desktop-id\">$NIGHTLY_DESK_ID.desktop</launchable>|g" \
         -e "s|<icon type=\"stock\">$APP_ID</icon>|<icon type=\"stock\">$NIGHTLY_DESK_ID</icon>|g" \
-        -e "s|<binary>designcraft</binary>|<binary>$NFPM_BIN</binary>|g" \
+        -e "s|<binary>add-design</binary>|<binary>$NFPM_BIN</binary>|g" \
         "$NFPM_STAGE/usr/share/metainfo/$APP_ID.metainfo.xml" >"$NFPM_STAGE/usr/share/metainfo/$NIGHTLY_DESK_ID.metainfo.xml"
     rm -f "$NFPM_STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
     rm -rf "$NFPM_STAGE/usr/share/mime" "$NFPM_STAGE/usr/share/thumbnailers"
-    NIGHTLY_ICON="$ROOT/assets/app-icon/designcraft-nightly.png"
+    NIGHTLY_ICON="$ROOT/assets/app-icon/add-design-nightly.png"
     if [[ ! -f "$NIGHTLY_ICON" ]]; then
       NIGHTLY_ICON="$ROOT/assets/app-icon/hicolor/256x256/apps/$APP_ID.png"
     fi
@@ -218,19 +219,19 @@ if has appimage; then
     # No pinned download (e.g. riscv64): set APPIMAGETOOL or put appimagetool on PATH.
     *) APPIMAGETOOL_SHA256="" ;;
   esac
-  APPDIR="$WORK/DesignCraft.AppDir"
+  APPDIR="$WORK/ADD Design.AppDir"
   cp -R "$STAGE" "$APPDIR"
   # Keep sctk-adwaita's MIT notice in the AppImage.
-  install -Dm644 "$ROOT/NOTICE" "$APPDIR/usr/share/doc/designcraft/NOTICE"
+  install -Dm644 "$ROOT/NOTICE" "$APPDIR/usr/share/doc/add-design/NOTICE"
   if [[ "$IS_NIGHTLY" = 1 ]]; then
     APPIMAGE_ID="$APP_ID.nightly-v1"
     cat >"$APPDIR/AppRun" <<'APPRUN'
 #!/bin/sh
 # Start the compiled nightly-v1 flavor. A real file, never a symlink to the binary: the flavor
-# needs the Launcher's profile pair, and the app refuses a DESIGNCRAFT_CONFIG_DIR override.
+# needs the Launcher's profile pair, and the app refuses a ADD_DESIGN_CONFIG_DIR override.
 set -eu
 APPDIR="${APPDIR:-$(cd "$(dirname "$0")" && pwd)}"
-real_bin="$APPDIR/usr/bin/designcraft"
+real_bin="$APPDIR/usr/bin/add-design"
 if [ "${1:-}" = "--launch-profile" ] || [ "${1:-}" = "--profile-root" ]; then
   # The Launcher already supplied the protocol: pass its command line through untouched.
   exec "$real_bin" "$@"
@@ -238,7 +239,7 @@ fi
 if [ "${1:-}" = "--version" ] || [ "${1:-}" = "-V" ]; then
   exec "$real_bin" "$@"
 fi
-profile_root="${XDG_DATA_HOME:-${HOME:?HOME is required}/.local/share}/designcraft-nightly"
+profile_root="${XDG_DATA_HOME:-${HOME:?HOME is required}/.local/share}/add-design-nightly"
 if [ "${1:-}" = "--" ]; then
   # The caller's own separator stays the only one.
   exec "$real_bin" --launch-profile nightly-v1 --profile-root "$profile_root" "$@"
@@ -247,12 +248,12 @@ exec "$real_bin" --launch-profile nightly-v1 --profile-root "$profile_root" -- "
 APPRUN
     chmod 755 "$APPDIR/AppRun"
     sed -e "s|^Icon=$APP_ID$|Icon=$APPIMAGE_ID|" \
-        -e "s|^Name=DesignCraft$|Name=DesignCraft Nightly|" \
+        -e "s|^Name=ADD Design$|Name=ADD Design Nightly|" \
         -e '/^MimeType=/d' \
         "$APPDIR/usr/share/applications/$APP_ID.desktop" >"$APPDIR/usr/share/applications/$APPIMAGE_ID.desktop"
     rm -f "$APPDIR/usr/share/applications/$APP_ID.desktop"
     cp "$APPDIR/usr/share/applications/$APPIMAGE_ID.desktop" "$APPDIR/$APPIMAGE_ID.desktop"
-    NIGHTLY_ICON="$ROOT/assets/app-icon/designcraft-nightly.png"
+    NIGHTLY_ICON="$ROOT/assets/app-icon/add-design-nightly.png"
     if [[ ! -f "$NIGHTLY_ICON" ]]; then
       NIGHTLY_ICON="$ROOT/assets/app-icon/hicolor/256x256/apps/$APP_ID.png"
     fi
@@ -262,7 +263,7 @@ APPRUN
     cp "$NIGHTLY_ICON" "$APPDIR/$APPIMAGE_ID.png"
     ln -s "$APPIMAGE_ID.png" "$APPDIR/.DirIcon"
   else
-    ln -s usr/bin/designcraft "$APPDIR/AppRun"
+    ln -s usr/bin/add-design "$APPDIR/AppRun"
     cp "$HERE/$APP_ID.desktop" "$APPDIR/$APP_ID.desktop"
     cp "$ROOT/assets/app-icon/hicolor/256x256/apps/$APP_ID.png" "$APPDIR/$APP_ID.png"
     ln -s "$APP_ID.png" "$APPDIR/.DirIcon"
@@ -292,17 +293,17 @@ APPRUN
   # fetch only the blocks that changed in a newer release, through the .zsync published next to
   # each AppImage on GitHub Releases. `latest` is the newest published release that is not a
   # pre-release. A fork's builds point at its own releases through GITHUB_REPOSITORY.
-  REPO="${GITHUB_REPOSITORY:-storytold/designcraft}"
+  REPO="${GITHUB_REPOSITORY:-DanielPierre2023/add-design}"
   UPDATE_ARGS=()
   if [[ "$IS_NIGHTLY" = 0 ]]; then
-    UPDATE_INFO="gh-releases-zsync|${REPO%%/*}|${REPO#*/}|latest|designcraft-*-linux-$ARCH.AppImage.zsync"
+    UPDATE_INFO="gh-releases-zsync|${REPO%%/*}|${REPO#*/}|latest|add-design-*-linux-$ARCH.AppImage.zsync"
     UPDATE_ARGS=(-u "$UPDATE_INFO")
   else
     # Nightly releases are GitHub pre-releases (`latest` only selects stable releases), so point
     # zsync update metadata at pre-release tags rather than stable `latest`.
-    NIGHTLY_ZSYNC_PATTERN="designcraft-*-nightly*-linux-$ARCH.AppImage.zsync"
+    NIGHTLY_ZSYNC_PATTERN="add-design-*-nightly*-linux-$ARCH.AppImage.zsync"
     if [[ "$VERSION" != *-nightly* ]]; then
-      NIGHTLY_ZSYNC_PATTERN="designcraft-*-linux-$ARCH.AppImage.zsync"
+      NIGHTLY_ZSYNC_PATTERN="add-design-*-linux-$ARCH.AppImage.zsync"
     fi
     UPDATE_INFO="gh-releases-zsync|${REPO%%/*}|${REPO#*/}|latest-pre|$NIGHTLY_ZSYNC_PATTERN"
     UPDATE_ARGS=(-u "$UPDATE_INFO")
@@ -320,9 +321,9 @@ APPRUN
 fi
 
 if [[ -z "${CROSS_TARGET:-}" ]]; then
-  "$STAGE/usr/bin/designcraft-cli" --version
+  "$STAGE/usr/bin/add-design-cli" --version
 elif [[ -n "${EMULATOR:-}" ]]; then
-  "$EMULATOR" "$STAGE/usr/bin/designcraft-cli" --version
+  "$EMULATOR" "$STAGE/usr/bin/add-design-cli" --version
 fi
 echo "==> done"
 ls -lh "$DIST"

@@ -2,9 +2,9 @@
 //! sections per selection state — `plan/indesign/11-observed-ui.md` §4.1) and small
 //! single-purpose panels (Stroke, Character, Paragraph, Text Wrap, Align, Links, Info).
 
-use designcraft_doc::{Align, Arrowhead, Cap, Join, StrokeAlign, StrokeType};
-use designcraft_geom::corners::CornerShape;
-use designcraft_geom::{Unit, units};
+use add_design_doc::{Align, Arrowhead, Cap, Join, StrokeAlign, StrokeType};
+use add_design_geom::corners::CornerShape;
+use add_design_geom::{Unit, units};
 use egui::{Rect, Sense, Stroke, StrokeKind, Ui, pos2, vec2};
 use serde_json::{Value, json};
 
@@ -228,7 +228,7 @@ pub fn show(app: &mut DesignApp, ui: &mut egui::Ui) {
                 .active()
                 .and_then(|st| st.selection.items.first().and_then(|id| st.doc.item(*id)))
                 .and_then(|it| it.graphic())
-                .is_some_and(|g| g.auto_fit != designcraft_doc::Fitting::None);
+                .is_some_and(|g| g.auto_fit != add_design_doc::Fitting::None);
             if widgets::checkbox(ui, &mut auto, crate::i18n::tr(&app.ui.language, "Auto-Fit")).changed() {
                 let _ = app.run("object.fittingOptions", json!({"autoFit": auto}));
             }

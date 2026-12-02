@@ -1,74 +1,64 @@
 <p align="center">
-  <a href="https://getartcraft.com/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/brand/artcraft-logo-white.svg">
-      <img alt="ArtCraft" src="docs/brand/artcraft-logo.svg" width="200">
-    </picture>
-  </a>
+  <img src="assets/app-icon/hicolor/256x256/apps/com.addindividualsolutions.add-design.png" width="128" height="128" alt="ADD Design icon: the ADD mark with the DESIGN label">
 </p>
 
+<h1 align="center">ADD Design</h1>
 
 <p align="center">
-  <img src="assets/app-icon/hicolor/256x256/apps/ai.storyteller.designcraft.png" width="128" height="128" alt="DesignCraft icon: an engraved cat in a polka-dot scarf on a green tile">
-</p>
-
-<h1 align="center">DesignCraft</h1>
-
-<p align="center">
-  <b>Page layout and publishing; an open-source, modern desktop publishing and page layout studio, built in pure Rust.</b>
+  <b>Page layout and publishing; an open-source, modern desktop publishing and page layout studio, built in pure Rust.</b><br>
+  A fast, open-source desktop publishing and page layout workflow. The source runs natively on
+  macOS, Windows and Linux, and in the browser via WebAssembly; ADD Design's releases are built for Windows.
 </p>
 
 <p align="center">
-  A fast, open-source desktop publishing and page layout workflow. It runs natively on macOS,
-  Windows and Linux, and in the browser via WebAssembly.<br>
-  <i>By the ArtCraft team.</i>
-</p>
-
-<p align="center">
-  <img alt="Written in Rust" src="https://img.shields.io/badge/written%20in-Rust-4d7a0a?style=flat-square&logo=rust&logoColor=white">
-  <img alt="Runs on macOS, Windows, Linux and the web" src="https://img.shields.io/badge/runs%20on-macOS%20%C2%B7%20Windows%20%C2%B7%20Linux%20%C2%B7%20Web-7bb51c?style=flat-square">
-  <img alt="License: MIT OR Apache-2.0" src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-4d7a0a?style=flat-square">
-  <img alt="Agent-drivable over MCP" src="https://img.shields.io/badge/agents-MCP-7bb51c?style=flat-square">
+  <img alt="License: MIT OR Apache-2.0" src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-0504AA?style=flat-square">
+  <img alt="Written in Rust" src="https://img.shields.io/badge/written%20in-Rust-E8A731?style=flat-square">
+  <img alt="Agent-drivable over MCP" src="https://img.shields.io/badge/agents-MCP-0504AA?style=flat-square">
+  <img alt="No account, no telemetry" src="https://img.shields.io/badge/no%20account-no%20telemetry-E8A731?style=flat-square">
   <br>
-  <a href="https://sonarcloud.io/project/overview?id=storytold_designcraft"><img alt="Scanned by SonarCloud" src="https://img.shields.io/badge/Scanned_by-SonarCloud-4b9fd5?style=flat-square&logo=sonarqubecloud&logoColor=white"></a>
-  <a href="https://coderabbit.ai"><img alt="Reviewed by CodeRabbit" src="https://img.shields.io/coderabbit/prs/github/storytold/designcraft?style=flat-square&label=Reviewed%20by%20CodeRabbit&logo=coderabbit"></a>
+  <a href="https://github.com/DanielPierre2023/add-design/actions/workflows/build.yml"><img alt="Build" src="https://github.com/DanielPierre2023/add-design/actions/workflows/build.yml/badge.svg"></a>
 </p>
 
 <p align="center">
-  <a href="https://discord.gg/artcraft"><img alt="Join the ArtCraft community on Discord" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a>
+  <a href="https://github.com/DanielPierre2023/add-design/releases/latest"><b>Download</b></a> ·
+  <a href="https://github.com/DanielPierre2023/add-design/issues">Report a problem</a> ·
+  <a href="https://github.com/DanielPierre2023/add-design">Source</a>
 </p>
 
-<p align="center">
-  <a href="https://getartcraft.com/apps/designcraft"><b>DesignCraft on getartcraft.com</b></a> ·
-  <a href="https://getartcraft.com/">ArtCraft</a> ·
-  <a href="https://getartcraft.com/apps">All Crafting Apps</a>
-</p>
+> **ADD Design is ADD Individual Solutions Ltd's modified version of
+> [DesignCraft](https://github.com/storytold/designcraft)** by the ArtCraft Team, under the same MIT
+> OR Apache-2.0 licence. It renames the product to ADD Design, uses the ADD brand mark as its icon,
+> removes the ArtCraft brand and community links, adds a Romanian interface translation and builds
+> its Windows release with its own workflow. It is not made or endorsed by the ArtCraft Team.
+> Details are in [NOTICE](NOTICE).
 
 <br>
 
 <p align="center">
-  <img src="docs/images/ui-spread.png" alt="DesignCraft showing a magazine spread: a threaded three-column story is selected with its in/out ports and thread line, the Control panel shows its position in picas and the Properties panel its text frame options" width="100%">
-  <br><sub><b>Quarterly, Spring Issue</b>: threaded three-column body text, a wrapped pull quote and parent-page folios, all set by DesignCraft's own paragraph composer.</sub>
+  <img src="docs/images/ui-spread.png" alt="The app showing a magazine spread: a threaded three-column story is selected with its in/out ports and thread line, the Control panel shows its position in picas and the Properties panel its text frame options" width="100%">
+  <br><sub><b>Quarterly, Spring Issue</b>: threaded three-column body text, a wrapped pull quote and parent-page folios, all set by the app's own paragraph composer. The screenshot was taken of DesignCraft, before the rename.</sub>
 </p>
 
-> [!NOTE]
-> **ArtCraft is a community of artists from all walks of life.** Digital, generative, music,
-> games &mdash; if you make things, you're one of us. **[Come say hi on Discord](https://discord.gg/artcraft).**
-
 <p align="center">
+  <a href="#help-and-feedback">Help and feedback</a> ·
   <a href="#the-sample-magazine">The sample magazine</a> ·
-  <a href="#why-designcraft">Why DesignCraft</a> ·
+  <a href="#why-add-design">Why ADD Design</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#web">Web</a> ·
   <a href="#architecture">Architecture</a> ·
   <a href="#downloads">Downloads</a> ·
-  <a href="#the-crafting-apps">The Crafting Apps</a> ·
   <a href="#license-and-credits">License and credits</a>
 </p>
 
+## Help and feedback
+
+- **Report a problem or ask for a feature:** [github.com/DanielPierre2023/add-design/issues](https://github.com/DanielPierre2023/add-design/issues). The app has a Feedback button in its title bar, and Help › Report an Issue… opens the same page.
+- **Source:** [github.com/DanielPierre2023/add-design](https://github.com/DanielPierre2023/add-design)
+- **Upstream:** [storytold/designcraft](https://github.com/storytold/designcraft), the project ADD Design is based on.
+
 ## The sample magazine
 
-Every page below was laid out by DesignCraft from code (`crates/engine/src/sample.rs`) and exported
+Every page below was laid out by ADD Design from code (`crates/engine/src/sample.rs`) and exported
 by its own renderer. Try it yourself with `Help → Sample Document`, or start the app with
 `--sample`.
 
@@ -83,7 +73,7 @@ by its own renderer. Try it yourself with `Help → Sample Document`, or start t
 </tr>
 </table>
 
-## Why DesignCraft
+## Why ADD Design
 
 - **Familiar.** A familiar layout, tools, menus, panels and shortcuts: spreads and parent pages,
   master pages, text frames, threaded text, paragraph and character styles, tables, text wrap and
@@ -110,12 +100,12 @@ by its own renderer. Try it yourself with `Help → Sample Document`, or start t
 The egui frontend requires Rust 1.95 or newer (including its shared `craft-ui` components).
 
 ```sh
-cargo run --release -p designcraft                         # desktop app (start screen)
-cargo run --release -p designcraft -- --sample             # open the sample magazine
-cargo run --release -p designcraft -- --sample --control 7979   # + JSON control channel
-cargo run --release -p designcraft-cli -- run --sample --all-pages out/       # headless: render every page to PNG
-cargo run --release -p designcraft-cli -- commands         # list every command
-cargo run --release -p designcraft-cli -- script --help    # command script syntax (docs/agents.md)
+cargo run --release -p add-design                         # desktop app (start screen)
+cargo run --release -p add-design -- --sample             # open the sample magazine
+cargo run --release -p add-design -- --sample --control 7979   # + JSON control channel
+cargo run --release -p add-design-cli -- run --sample --all-pages out/       # headless: render every page to PNG
+cargo run --release -p add-design-cli -- commands         # list every command
+cargo run --release -p add-design-cli -- script --help    # command script syntax (docs/agents.md)
 cargo xtask ci                                             # fmt, clippy, tests, assets, layering, wasm
 ```
 
@@ -127,7 +117,7 @@ for build instructions):
 
 ```sh
 git clone https://github.com/storytold/craft-fonts ../craft-fonts
-CRAFT_FONTS_DIR="$PWD/../craft-fonts" cargo run --release -p designcraft   # absolute path
+CRAFT_FONTS_DIR="$PWD/../craft-fonts" cargo run --release -p add-design   # absolute path
 ```
 
 Without it, Japanese falls back to the system's fonts (none on the web). Release builds always
@@ -138,45 +128,45 @@ To drive a running app, send JSON lines to `127.0.0.1:7979`. The protocol is des
 
 ### Logs
 
-The desktop app writes its `log` records to standard error and to `logs/designcraft.log` in the
-settings directory, beside `ui.json` and `prefs.json` (Linux `~/.config/designcraft/logs/`, or
-`$XDG_CONFIG_HOME/designcraft/logs/`; macOS `~/Library/Application Support/DesignCraft/logs/`;
-Windows `%APPDATA%\DesignCraft\logs\`). A start launched from a desktop menu or the Dock has no
+The desktop app writes its `log` records to standard error and to `logs/add-design.log` in the
+settings directory, beside `ui.json` and `prefs.json` (Linux `~/.config/add-design/logs/`, or
+`$XDG_CONFIG_HOME/add-design/logs/`; macOS `~/Library/Application Support/ADD Design/logs/`;
+Windows `%APPDATA%\ADD Design\logs\`). A start launched from a desktop menu or the Dock has no
 terminal, so this file is what to attach to a bug report: the graphics adapters found and the
 one drawing, why the app stopped (also when its window never opened), the crash guard's panic
-report and a failed crash-recovery save land there. Each launch moves the previous log to `designcraft.1.log`
-(and that one to `designcraft.2.log`), so the log of a run that crashed survives the next start.
+report and a failed crash-recovery save land there. Each launch moves the previous log to `add-design.1.log`
+(and that one to `add-design.2.log`), so the log of a run that crashed survives the next start.
 The file stops growing at 16 MiB. `--version` writes no file.
 
 | Variable | Effect |
 |---|---|
-| `RUST_LOG` | Log levels for standard error and the log file. Default: `info` for DesignCraft's own crates, `warn` for everything else. env_logger-style directives replace that, e.g. `RUST_LOG=debug`, `RUST_LOG=warn,designcraft_render=trace` or `RUST_LOG=info,wgpu_core=warn`; a directive ending in `*` covers every target starting with it (`designcraft*=debug`). |
+| `RUST_LOG` | Log levels for standard error and the log file. Default: `info` for ADD Design's own crates, `warn` for everything else. env_logger-style directives replace that, e.g. `RUST_LOG=debug`, `RUST_LOG=warn,add_design_render=trace` or `RUST_LOG=info,wgpu_core=warn`; a directive ending in `*` covers every target starting with it (`add_design*=debug`). |
 | `WGPU_BACKEND` | The graphics backend that composites the window: `dx12`, `vulkan`, `gl` or `metal` (a comma-separated list lets wgpu choose among them). Default: DirectX 12 on Windows, Vulkan on Linux, Metal on macOS, with OpenGL as the fallback. Setting it also turns off the start-up fallback described below. |
 | `WGPU_POWER_PREF` | The kind of GPU that draws the window: `low` (integrated), `high` (discrete) or `none` (the system's order). Default: the GPU that drives the primary display, then `low` on Windows and macOS and `none` elsewhere. |
 | `WGPU_ADAPTER_NAME` | The graphics adapter by (part of) its name, any case (`nvidia`, `radv`, `intel`); the log lists the names. |
-| `WGPU_VALIDATION_INDIRECT_CALL` | `1` turns wgpu's check of indirect draw arguments back on. DesignCraft draws nothing indirectly and turns it off: the compute shader it needs failed to compile on an Intel Mac and lost the graphics device (#334). |
+| `WGPU_VALIDATION_INDIRECT_CALL` | `1` turns wgpu's check of indirect draw arguments back on. ADD Design draws nothing indirectly and turns it off: the compute shader it needs failed to compile on an Intel Mac and lost the graphics device (storytold/designcraft#334). |
 
-The logger is `apps/designcraft/src/logging.rs`; the web build logs to the browser console instead.
+The logger is `apps/add-design/src/logging.rs`; the web build logs to the browser console instead.
 
 ### Portable mode
 
-A file named `portable.txt` next to the executable (on macOS, next to `DesignCraft.app`) makes the install portable: settings, logs and
-crash recovery are kept in a `DesignCraftData` folder beside it instead of the per-user folders
-above. The Windows portable zip ships with one; delete it to go back to `%APPDATA%\DesignCraft`.
-If `DesignCraftData` cannot be written (a copy unzipped into Program Files), the per-user folders
+A file named `portable.txt` next to the executable (on macOS, next to `ADD Design.app`) makes the install portable: settings, logs and
+crash recovery are kept in a `AddDesignData` folder beside it instead of the per-user folders
+above. The Windows portable zip ships with one; delete it to go back to `%APPDATA%\ADD Design`.
+If `AddDesignData` cannot be written (a copy unzipped into Program Files), the per-user folders
 are used instead and the log and the status bar say so.
-`DESIGNCRAFT_CONFIG_DIR` still takes precedence. The code is `apps/designcraft/src/profile.rs`.
+`ADD_DESIGN_CONFIG_DIR` still takes precedence. The code is `apps/add-design/src/profile.rs`.
 
 ### Graphics backend and processor
 
 The canvas is rendered on the CPU; the GPU only composites the interface, through wgpu, so any
-adapter that can show the window will do. The code is `apps/designcraft/src/gpu.rs` (the adapter)
-and `apps/designcraft/src/gpu/backend.rs` (the backend).
+adapter that can show the window will do. The code is `apps/add-design/src/gpu.rs` (the adapter)
+and `apps/add-design/src/gpu/backend.rs` (the backend).
 
 - **Backend.** A graphics driver that faults takes the process down before any Rust code can
   catch it, so each start creates its wgpu instance with one backend, chosen before the window
   exists: on Windows DirectX 12, then OpenGL, then Vulkan, each on its own (creating an OpenGL
-  instance crashed inside AMD's `atio6axx.dll`, #167, and creating a Vulkan instance loads every
+  instance crashed inside AMD's `atio6axx.dll`, storytold/designcraft#167, and creating a Vulkan instance loads every
   installed Vulkan driver, of which a faulty one can crash the app); on Linux Vulkan with OpenGL
   beside it, then OpenGL alone; on macOS Metal. Seen in the wild: on an AMD hybrid-graphics laptop
   (a Radeon RX 6800M beside an integrated Radeon) the AMD Vulkan driver faulted at the first
@@ -185,7 +175,7 @@ and `apps/designcraft/src/gpu/backend.rs` (the backend).
   records the backend being tried until the first frame has been presented. A record left behind
   means that backend crashed (or the app was killed) at start-up, so the next start tries the next
   backend and says so in the status bar. The list starts over once every backend has failed, or
-  with a new DesignCraft version; delete the file or set `WGPU_BACKEND` to start afresh.
+  with a new ADD Design version; delete the file or set `WGPU_BACKEND` to start afresh.
 - **Adapter.** Among the adapters of those backends, the app picks the one that draws the window
   (eframe's `native_adapter_selector`): adapters that report they can't present to the window are
   never tried; then the one `WGPU_ADAPTER_NAME` names; hardware before software (llvmpipe, WARP);
@@ -202,7 +192,7 @@ and `apps/designcraft/src/gpu/backend.rs` (the backend).
 - **If the window fails on its adapter while starting up** (an error from wgpu, such as a lost
   device, or a panic inside wgpu, egui-wgpu or naga during the first frames), the app starts
   again without that adapter and tries the next one, telling which in the status bar; the run that
-  failed keeps its log as `designcraft.1.log`. When no adapter of the start's backends is left, it
+  failed keeps its log as `add-design.1.log`. When no adapter of the start's backends is left, it
   starts again with the next backend. Software renderers (WARP, llvmpipe) come last: they are
   passed over while another backend is left to try, and allowed once no graphics processor could
   show the window. On Unix the new app replaces the process (an AppImage stays mounted); on
@@ -216,7 +206,7 @@ and `apps/designcraft/src/gpu/backend.rs` (the backend).
 - **If the window's first frame is late** (20 seconds after the app was created and the files
   named at the start opened), the log and the status bar say so. The adapter counts as hanging,
   and the app starts again without it, only when the UI thread has been stuck in the graphics
-  stack, outside DesignCraft's own code, for 60 seconds while the window wasn't known to be
+  stack, outside ADD Design's own code, for 60 seconds while the window wasn't known to be
   minimized, covered or in the background. A large document composing on a slow machine never
   counts.
 - **The log** lists the GPUs that drive a display (`display GPUs (PCI vendor:device): 10de:2204
@@ -230,8 +220,8 @@ and `apps/designcraft/src/gpu/backend.rs` (the backend).
 ### Web
 
 ```sh
-cd apps/designcraft-web && trunk build --release          # → dist/web (serve it with any static server)
-cd apps/designcraft-web && trunk serve --release          # http://127.0.0.1:8767
+cd apps/add-design-web && trunk build --release          # → dist/web (serve it with any static server)
+cd apps/add-design-web && trunk serve --release          # http://127.0.0.1:8767
 ```
 
 You need [trunk](https://trunkrs.dev) and the `wasm32-unknown-unknown` target. The same app runs
@@ -241,7 +231,7 @@ Save and Export download the file. The web build has no control channel.
 
 ## Architecture
 
-DesignCraft is an engine-first Cargo workspace with enforced layering (`cargo xtask layers`). The
+ADD Design is an engine-first Cargo workspace with enforced layering (`cargo xtask layers`). The
 egui frontend is a separate crate, so the UI can be swapped without touching the engine.
 
 | Layer | Crates |
@@ -253,128 +243,46 @@ egui frontend is a separate crate, so the UI can be swapped without touching the
 | L4 | `tools` (pointer events → commands + overlays) |
 | L5 | `engine` (session, history, command registry) |
 | L6 | `ui-egui` (publishing UI, control channel) · `mcp` |
-| L7 | `apps/designcraft`, `apps/designcraft-cli`, `apps/designcraft-web` |
+| L7 | `apps/add-design`, `apps/add-design-cli`, `apps/add-design-web` |
 
 - **Status and milestones:** [ROADMAP.md](ROADMAP.md) (stage: pre-alpha); feature assessment: [`docs/target-app-parity.md`](docs/target-app-parity.md); known gaps: [`docs/gaps.md`](docs/gaps.md)
 - **Contributor and agent rules** (clean-room, asset policy, quality gates): [`AGENTS.md`](AGENTS.md)
 - **Bundled assets:** every one is listed with its licence in [`ASSETS.md`](ASSETS.md)
-- **App icon and colour:** a calico cat in a polka-dot scarf on DesignCraft green `#7bb51c`; see [`assets/app-icon/`](assets/app-icon/README.md)
+- **App icon:** the ADD brand mark with the DESIGN label, on ADD navy `#0504AA`; see [`assets/app-icon/`](assets/app-icon/README.md)
 
 ## Downloads
 
-**New to DesignCraft?** Download it from the [DesignCraft page on getartcraft.com](https://getartcraft.com/apps/designcraft). That's the easiest way to install it.
-
-**Want a specific build or format?** On GitHub, the [latest release](https://github.com/storytold/designcraft/releases/latest) has every build listed below, and [all releases](https://github.com/storytold/designcraft/releases) has earlier versions and their notes. `<ver>` in the file names is the version number, and `SHA256SUMS.txt` lists a checksum for every file.
+The [latest release](https://github.com/DanielPierre2023/add-design/releases/latest) on GitHub has
+the Windows builds, and [all releases](https://github.com/DanielPierre2023/add-design/releases) has
+earlier versions. `<ver>` in the file names is the version number, and `SHA256SUMS.txt` lists a
+checksum for every file. ADD Launcher installs and updates ADD Design from these releases.
 
 ### Windows
 
 | Build | Installer | Portable |
 |---|---|---|
-| x64 (64-bit Intel/AMD) | `designcraft-<ver>-windows-x64.msi` | `designcraft-<ver>-windows-x64-portable.zip` |
-| arm64 (Snapdragon and other ARM PCs) | `designcraft-<ver>-windows-arm64.msi` | `designcraft-<ver>-windows-arm64-portable.zip` |
-| x86 (32-bit) | `designcraft-<ver>-windows-x86.msi` | `designcraft-<ver>-windows-x86-portable.zip` |
+| x64 (64-bit Intel/AMD) | `add-design-<ver>-windows-x64.msi` | `add-design-<ver>-windows-x64-portable.zip` |
 
-Installers and executables are code-signed.
+The files are not code-signed yet, so Windows SmartScreen warns on first launch: choose
+**More info**, then **Run anyway**. ADD Launcher and the in-app updater check every download
+against `SHA256SUMS.txt`.
 
-### macOS
+The MSI installs for your account only by default, without administrator privileges, under
+`%LOCALAPPDATA%\Programs\ADD\ADD Design`; choose "Everyone on this computer" on its first page, or
+pass `ALLUSERS=1` from an elevated terminal, to install for all users. The portable zip runs from
+any folder: its `portable.txt` keeps the settings, logs and crash recovery in an `AddDesignData`
+folder next to `add-design.exe` (see [Portable mode](#portable-mode)).
 
-| Build | File | Notes |
-|---|---|---|
-| App and bundled CLI, universal (Apple silicon + Intel) | `designcraft-<ver>-macos-universal.dmg` | Signed and notarized |
-| Command-line tool, universal | `designcraft-cli-<ver>-macos-universal.zip` | Signed and notarized |
+### Other systems
 
-### Linux
-
-| Format | x86_64 | aarch64 (ARM64) | Notes |
-|---|---|---|---|
-| AppImage | `designcraft-<ver>-linux-x86_64.AppImage` | `designcraft-<ver>-linux-aarch64.AppImage` | Runs anywhere; updates itself with [AppImageUpdate](https://github.com/AppImageCommunity/AppImageUpdate) (`.zsync` files) |
-| Flatpak | `designcraft-<ver>-linux-x86_64.flatpak` | `designcraft-<ver>-linux-aarch64.flatpak` | Sandboxed; `flatpak install --user <file>` |
-| Debian/Ubuntu | `designcraft-<ver>-linux-x86_64.deb` | `designcraft-<ver>-linux-aarch64.deb` | |
-| Fedora/RHEL/openSUSE | `designcraft-<ver>-linux-x86_64.rpm` | `designcraft-<ver>-linux-aarch64.rpm` | |
-| Arch Linux/Manjaro | `designcraft-<ver>-linux-x86_64.pkg.tar.zst` | `designcraft-<ver>-linux-aarch64.pkg.tar.zst` | `sudo pacman -U <file>`; installs as `ai.storyteller.designcraft`, replacing an AUR package |
-| Tarball | `designcraft-<ver>-linux-x86_64.tar.gz` | `designcraft-<ver>-linux-aarch64.tar.gz` | Unpack anywhere |
-
-RISC-V (riscv64): `designcraft-<ver>-linux-riscv64.tar.gz` only, cross-compiled; needs glibc 2.39+ (Ubuntu 24.04 or newer).
-
-#### Community packages
-
-These packages are maintained by community members, not by the DesignCraft team.
-
-On Gentoo, the [::snakebyte overlay](https://github.com/switch87/snakebyte-overlay) packages the
-Linux release as `media-gfx/designcraft-bin` (prebuilt) and `media-gfx/designcraft` (built from source):
-
-```sh
-eselect repository add snakebyte git https://github.com/switch87/snakebyte-overlay.git
-emaint sync -r snakebyte
-echo 'media-gfx/designcraft-bin ~amd64' >> /etc/portage/package.accept_keywords/designcraft
-emerge --ask media-gfx/designcraft-bin
-```
-
-### FreeBSD
-
-| Build | File |
-|---|---|
-| x86_64 | `designcraft-<ver>-freebsd-x86_64.tar.gz` |
-
-### Web (WebAssembly)
-
-| Build | File | Notes |
-|---|---|---|
-| Static site | `designcraft-web-<ver>.zip` | Runs in a modern browser; host it on any static server |
-
-## The Crafting Apps
-
-DesignCraft is one of the **Crafting Apps**: free, open-source creative tools from the
-[ArtCraft](https://getartcraft.com/) team, each written from scratch in Rust and each able to
-stand on its own.
-
-| | App | What it's for | Code | Learn more |
-|:-:|---|---|---|---|
-| <img src="https://raw.githubusercontent.com/storytold/photocraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.photocraft.png" alt="" width="32" height="32"> | **PhotoCraft** | Image editing: layers, masks, type and real PSD files | [GitHub](https://github.com/storytold/photocraft) | [Website](https://getartcraft.com/apps/photocraft) |
-| <img src="https://raw.githubusercontent.com/storytold/vectorcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.vectorcraft.png" alt="" width="32" height="32"> | **VectorCraft** | Vector illustration | [GitHub](https://github.com/storytold/vectorcraft) | [Website](https://getartcraft.com/apps/vectorcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/filmcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.filmcraft.png" alt="" width="32" height="32"> | **FilmCraft** | Video editing, color and sound | [GitHub](https://github.com/storytold/filmcraft) | [Website](https://getartcraft.com/apps/filmcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/lightcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.lightcraft.png" alt="" width="32" height="32"> | **LightCraft** | Photo library and raw development | [GitHub](https://github.com/storytold/lightcraft) | [Website](https://getartcraft.com/apps/lightcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/pdfcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.pdfcraft.png" alt="" width="32" height="32"> | **PdfCraft** | Reading, organizing and protecting PDFs | [GitHub](https://github.com/storytold/pdfcraft) | [Website](https://getartcraft.com/apps/pdfcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/effectcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.effectcraft.png" alt="" width="32" height="32"> | **EffectCraft** | Motion graphics and visual effects | [GitHub](https://github.com/storytold/effectcraft) | [Website](https://getartcraft.com/apps/effectcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/designcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.designcraft.png" alt="" width="32" height="32"> | **DesignCraft** | Page layout and publishing | [GitHub](https://github.com/storytold/designcraft) | [Website](https://getartcraft.com/apps/designcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/figcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.figcraft.png" alt="" width="32" height="32"> | **FigCraft** | Interface design and prototyping | [GitHub](https://github.com/storytold/figcraft) | [Website](https://getartcraft.com/apps/figcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/wordcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.wordcraft.png" alt="" width="32" height="32"> | **WordCraft** | Word processing and documents | [GitHub](https://github.com/storytold/wordcraft) | [Website](https://getartcraft.com/apps/wordcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/soundcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.soundcraft.png" alt="" width="32" height="32"> | **SoundCraft** | Audio recording and editing | [GitHub](https://github.com/storytold/soundcraft) | [Website](https://getartcraft.com/apps/soundcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/deckcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.deckcraft.png" alt="" width="32" height="32"> | **DeckCraft** | Presentations and slide decks | [GitHub](https://github.com/storytold/deckcraft) | [Website](https://getartcraft.com/apps/deckcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/cadcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.cadcraft.png" alt="" width="32" height="32"> | **CADCraft** | Computer-aided design | [GitHub](https://github.com/storytold/cadcraft) | [Website](https://getartcraft.com/apps/cadcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/gridcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.gridcraft.png" alt="" width="32" height="32"> | **GridCraft** | Spreadsheets and data | [GitHub](https://github.com/storytold/gridcraft) | [Website](https://getartcraft.com/apps/gridcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/texturecraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.texturecraft.png" alt="" width="32" height="32"> | **TextureCraft** | 3D texture painting | [GitHub](https://github.com/storytold/texturecraft) | [Website](https://getartcraft.com/apps/texturecraft) |
-| <img src="https://raw.githubusercontent.com/storytold/craft-anything/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.craft-anything.png" alt="" width="32" height="32"> | **Craft Anything** | See how any software works, then build your own | [GitHub](https://github.com/storytold/craft-anything) | [Website](https://getartcraft.com/apps/craft-anything) |
-| <img src="https://raw.githubusercontent.com/tangency-labs/solidcraft/main/assets/icons/app/linux/exports/hicolor/64x64/apps/io.tangencylabs.solidcraft.png" alt="" width="32" height="32"> | **SolidCraft** | Parametric 3D CAD by Tangency Labs (community app) | [GitHub](https://github.com/tangency-labs/solidcraft) | |
-
-And [**ArtCraft**](https://getartcraft.com/) itself, our AI image and video studio for artists who want real control.
-
-<br>
-
-<p align="center">
-  <a href="https://discord.gg/artcraft"><img alt="Join the ArtCraft community on Discord" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a>
-</p>
-
-<h3 align="center">Come make things with us</h3>
-
-<p align="center">
-  Our Discord is where artists of every kind hang out: people who paint, shoot, draw, cut film,
-  set type, and people still figuring out what they like to make. Share what you're working on,
-  ask for help, tell us what's broken, or tell us what you wish these tools could do.
-  Whatever your medium and however long you've been at it, you're welcome here.
-</p>
-
-<p align="center">
-  <a href="https://discord.gg/artcraft"><b>discord.gg/artcraft</b></a> ·
-  <a href="https://getartcraft.com/">getartcraft.com</a> ·
-  <a href="https://getartcraft.com/apps">The Crafting Apps</a> ·
-  <a href="https://getartcraft.com/apps/designcraft">DesignCraft</a>
-</p>
+ADD Design's releases are built for Windows x64 only. The source still builds for macOS, Linux,
+FreeBSD and the web: see [Quick start](#quick-start) and [Web](#web).
 
 ## License and credits
 
-DesignCraft is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
-Copyright (c) 2026 ArtCraft Team and the DesignCraft contributors. Required notices are in [NOTICE](NOTICE).
+ADD Design is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
+Copyright (c) 2026 ArtCraft Team and the DesignCraft contributors; modifications Copyright (c) 2026
+ADD Individual Solutions Ltd. Required notices are in [NOTICE](NOTICE).
 
 Bundled fonts, icons, images and other assets keep their own open licenses; each one is listed
 with its author, source and license in [ASSETS.md](ASSETS.md).
@@ -382,14 +290,13 @@ with its author, source and license in [ASSETS.md](ASSETS.md).
 The bundled fonts, and the craft-fonts fonts embedded by release builds, are under the SIL Open
 Font License; all UI icons are drawn in code and are original.
 
-The ArtCraft name, wordmark and logos in [`docs/brand/`](docs/brand/) are trademarks of the
-ArtCraft Team and are not covered by this license. They may be used only unmodified, and only as
-part of this repository and DesignCraft, under [`docs/brand/LICENSE-brand.txt`](docs/brand/LICENSE-brand.txt).
-Forks and modified versions must remove them.
+The ADD name and the ADD mark (the app icon, [`assets/app-icon/`](assets/app-icon/)) are ADD
+Individual Solutions Ltd's. The ArtCraft name and logos of the original DesignCraft are not part of
+ADD Design.
 
 <br>
 
 <p align="center">
-  <a href="https://getartcraft.com/"><img alt="ArtCraft" src="docs/brand/artcraft-mark.svg" width="28"></a><br>
-  <sub>Made by the <a href="https://getartcraft.com/">ArtCraft</a> team and community.</sub>
+  <img alt="" src="assets/app-icon/hicolor/32x32/apps/com.addindividualsolutions.add-design.png" width="28"><br>
+  <sub>Made by ADD Individual Solutions Ltd, based on <a href="https://github.com/storytold/designcraft">DesignCraft</a> by the ArtCraft team and community.</sub>
 </p>

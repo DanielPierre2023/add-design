@@ -1,4 +1,4 @@
-//! The DesignCraft engine façade.
+//! The ADD Design engine façade.
 //!
 //! Every user-visible action is a command with a stable id (`frame.create`, `text.insert`,
 //! `layout.pages.insert`…) and JSON parameters. The egui UI, the CLI, the control channel and MCP
@@ -26,15 +26,15 @@ mod tooling;
 
 use std::sync::Arc;
 
-use designcraft_compose::Cache;
-use designcraft_doc::{Document, LayerId, Selection};
+use add_design_compose::Cache;
+use add_design_doc::{Document, LayerId, Selection};
 use serde_json::Value;
 
+pub use add_design_compose as compose;
+pub use add_design_doc as doc;
+pub use add_design_tools as tools;
 pub use cmd::params::{check_keys, check_params};
 pub use cmd::{CommandInfo, CommandSpec, command_specs, find_command};
-pub use designcraft_compose as compose;
-pub use designcraft_doc as doc;
-pub use designcraft_tools as tools;
 pub use tooling::{ImeMutation, ImeTextContext, SnapView, UiRequest, ViewInfo, ime_delete_ranges};
 
 #[derive(Debug, thiserror::Error)]
@@ -54,8 +54,8 @@ pub enum EngineError {
     Internal(String, String),
 }
 
-impl From<designcraft_doc::DocError> for EngineError {
-    fn from(e: designcraft_doc::DocError) -> Self {
+impl From<add_design_doc::DocError> for EngineError {
+    fn from(e: add_design_doc::DocError) -> Self {
         EngineError::Other(e.to_string())
     }
 }
@@ -119,7 +119,7 @@ pub struct DocState {
     pub links: cmd::native_links::OpenLinks,
 }
 
-/// A document's font scope ([`designcraft_fonts::FontDb::load_document_fonts`]): its fonts are
+/// A document's font scope ([`add_design_fonts::FontDb::load_document_fonts`]): its fonts are
 /// found until the document's state (with every copy of it) is gone — closed, reverted, or its
 /// session ended.
 #[derive(Debug)]
@@ -128,7 +128,7 @@ pub struct FontScope(pub u32);
 /// A graphic loaded in the place cursor (`place.load`, File › Place with no frame to fill).
 #[derive(Clone, Copy, Debug)]
 pub struct LoadedGraphic {
-    pub asset: designcraft_doc::AssetId,
+    pub asset: add_design_doc::AssetId,
     /// Natural size in points: the Image Import Options › Crop to box for a PDF page (the asset's
     /// `pdf_box`).
     pub size: (f64, f64),
@@ -136,7 +136,7 @@ pub struct LoadedGraphic {
 
 impl Drop for FontScope {
     fn drop(&mut self) {
-        designcraft_fonts::FontDb::global().close_scope(self.0);
+        add_design_fonts::FontDb::global().close_scope(self.0);
     }
 }
 
@@ -252,7 +252,7 @@ pub struct Prefs {
     /// Preferences › File Handling: minutes between document recovery saves.
     pub recovery_minutes: f64,
     /// File › New › Document › Save Document Preset: saved document presets, by name (`title`).
-    pub document_presets: Vec<designcraft_doc::build::NewDocument>,
+    pub document_presets: Vec<add_design_doc::build::NewDocument>,
     /// File › Export Layouts and Versions › Save Preset: saved export jobs, by name.
     pub export_presets: Vec<cmd::export_batch::ExportPreset>,
     /// Preferences › File Handling › Create Links When Placing Text Files: placed text files are
@@ -275,9 +275,9 @@ pub struct Prefs {
 #[derive(Clone, Copy, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct DefaultUnits {
-    pub horizontal_units: designcraft_geom::Unit,
-    pub vertical_units: designcraft_geom::Unit,
-    pub ruler_origin: designcraft_doc::RulerOrigin,
+    pub horizontal_units: add_design_geom::Unit,
+    pub vertical_units: add_design_geom::Unit,
+    pub ruler_origin: add_design_doc::RulerOrigin,
     /// Cursor Key, in points.
     pub keyboard_increment: f64,
     /// Kerning/Tracking, in 1/1000 em.
@@ -287,10 +287,10 @@ pub struct DefaultUnits {
 impl Default for DefaultUnits {
     /// A new document's own settings.
     fn default() -> Self {
-        let d = designcraft_doc::DocSettings::default();
+        let d = add_design_doc::DocSettings::default();
         DefaultUnits {
-            horizontal_units: designcraft_geom::Unit::Picas,
-            vertical_units: designcraft_geom::Unit::Picas,
+            horizontal_units: add_design_geom::Unit::Picas,
+            vertical_units: add_design_geom::Unit::Picas,
             ruler_origin: d.ruler_origin,
             keyboard_increment: d.keyboard_increment,
             kerning_increment: d.kerning_increment,
@@ -302,7 +302,7 @@ impl DefaultUnits {
     /// Gives a new document these defaults. Unless it was made from a preset (whose units are its
     /// own), its vertical ruler follows the preference while it keeps the default horizontal
     /// units (units picked in New Document set both rulers).
-    pub fn apply(&self, settings: &mut designcraft_doc::DocSettings, preset: bool) {
+    pub fn apply(&self, settings: &mut add_design_doc::DocSettings, preset: bool) {
         if !preset && settings.horizontal_units == self.horizontal_units {
             settings.vertical_units = self.vertical_units;
         }
@@ -347,9 +347,11 @@ impl Prefs {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum SaveFormat {
-    /// DesignCraft's own `.designcraft` package.
+    /// ADD Design's own `.designcraft` package. Serialised as its format id, `"designcraft"`,
+    /// which the Preferences dialog, `prefs.set` and saved preferences use.
     #[default]
-    Designcraft,
+    #[serde(rename = "designcraft")]
+    AddDesign,
     /// InDesign Markup (`.idml`), with the images embedded.
     Idml,
 }
@@ -358,15 +360,15 @@ impl SaveFormat {
     /// The file extension, without its dot.
     pub fn extension(self) -> &'static str {
         match self {
-            SaveFormat::Designcraft => "designcraft",
+            SaveFormat::AddDesign => "designcraft",
             SaveFormat::Idml => "idml",
         }
     }
 
-    /// The format a file at `path` is written in: IDML for a `.idml` name, else DesignCraft's own.
+    /// The format a file at `path` is written in: IDML for a `.idml` name, else ADD Design's own.
     pub fn of_path(path: &str) -> SaveFormat {
         let idml = std::path::Path::new(path).extension().is_some_and(|e| e.eq_ignore_ascii_case("idml"));
-        if idml { SaveFormat::Idml } else { SaveFormat::Designcraft }
+        if idml { SaveFormat::Idml } else { SaveFormat::AddDesign }
     }
 }
 
@@ -423,7 +425,7 @@ impl Default for Prefs {
             link_text_files: false,
             recent_files: Vec::new(),
             recent_files_max: 20,
-            save_format: SaveFormat::Designcraft,
+            save_format: SaveFormat::AddDesign,
             default_units: DefaultUnits::default(),
         }
     }
@@ -440,10 +442,10 @@ pub struct Session {
     pub(crate) script_steps: usize,
     pub prefs: Prefs,
     pub cache: Arc<Cache>,
-    pub(crate) tool: Box<dyn designcraft_tools::Tool>,
+    pub(crate) tool: Box<dyn add_design_tools::Tool>,
     /// The selection tool a Cmd-held press borrows for one gesture while another tool stays
     /// chosen (#919). Dropped on release.
-    pub(crate) temp_tool: Option<Box<dyn designcraft_tools::Tool>>,
+    pub(crate) temp_tool: Option<Box<dyn add_design_tools::Tool>>,
     /// The selection tool (`selection` or `directSelection`) chosen last: the one Cmd borrows.
     pub(crate) last_selection_tool: &'static str,
     pub journal: Vec<(String, Value)>,
@@ -464,7 +466,7 @@ pub struct Session {
     /// Copied text with its formatting (a frameless story slice), its plain text, and what pasting
     /// it needs from its document: a copy holding only the stories its anchored text frames show
     /// (and theirs) and the graphics the text and those stories place.
-    pub text_clipboard: Option<(Arc<designcraft_doc::Story>, String, Arc<designcraft_doc::Document>)>,
+    pub text_clipboard: Option<(Arc<add_design_doc::Story>, String, Arc<add_design_doc::Document>)>,
     /// Requests for the UI (dialogs, view changes) produced by tools/commands.
     pub ui_requests: Vec<UiRequest>,
     /// Graphic loaded in the place cursor.
@@ -475,12 +477,12 @@ pub struct Session {
     /// Transforms applied to the current selection, oldest first (Transform Again / Sequence
     /// Again), with the selection they were applied to and whether the last one came from a
     /// tool interaction (its previews replace each other).
-    pub(crate) transforms: (Vec<(String, Value)>, Vec<designcraft_doc::ItemId>, bool),
+    pub(crate) transforms: (Vec<(String, Value)>, Vec<add_design_doc::ItemId>, bool),
     /// Drag and drop text editing: the press landed in the selected text.
     pub(crate) text_drag: bool,
     /// The word, line, paragraph or story the last `text.selectAt` selected: a drag that follows a
     /// double, triple or quadruple click extends from it by whole units (#981).
-    pub(crate) text_unit: Option<designcraft_doc::TextSel>,
+    pub(crate) text_unit: Option<add_design_doc::TextSel>,
     /// Character formatting chosen at a bare caret, for the text typed there next.
     pub(crate) typing_format: Option<cmd::text::TypingFormat>,
     /// The open Object Library (File › New / Open Library).
@@ -521,7 +523,7 @@ impl Session {
             script_steps: 0,
             prefs: Prefs::default(),
             cache: Arc::new(Cache::new()),
-            tool: designcraft_tools::create("selection"),
+            tool: add_design_tools::create("selection"),
             temp_tool: None,
             last_selection_tool: "selection",
             journal: vec![],
@@ -856,10 +858,10 @@ impl Session {
             while let Some(story) = d.story(sid) {
                 let Some(&last) = story.frames.last() else { break };
                 let Some(page) = d.page_of_item(last) else { break };
-                let cs = designcraft_compose::compose_story(&d, sid, &Default::default());
+                let cs = add_design_compose::compose_story(&d, sid, &Default::default());
                 let on_page: Vec<_> =
                     d.spreads.iter().flat_map(|sp| sp.items.iter()).map(|i| i.id).filter(|id| d.page_of_item(*id) == Some(page)).collect();
-                let empty = |id: &designcraft_doc::ItemId| story.frames.contains(id) && cs.frame(*id).is_none_or(|ft| ft.range.is_empty());
+                let empty = |id: &add_design_doc::ItemId| story.frames.contains(id) && cs.frame(*id).is_none_or(|ft| ft.range.is_empty());
                 if page + 1 != d.page_count() || d.page_count() < 2 || !on_page.iter().all(empty) || on_page.len() >= story.frames.len() {
                     break;
                 }
