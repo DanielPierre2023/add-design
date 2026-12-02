@@ -18,6 +18,7 @@ mod ja;
 mod ka;
 mod pl;
 mod pt_br;
+mod ro;
 mod ru;
 mod sv;
 mod uk;
@@ -40,6 +41,7 @@ pub const LANGUAGES: &[(&str, &str)] = &[
     ("ka", "ქართული"),
     ("hu", "Magyar"),
     ("sv", "Svenska"),
+    ("ro", "Română"),
 ];
 
 /// The interface languages in the order the Preferences picker lists them: English first (the
@@ -101,6 +103,10 @@ fn lookup<'a>(lang: &str, s: &'a str) -> &'a str {
         return HUNGARIAN.get_or_init(|| hu::TABLE.iter().copied().collect()).get(s).copied().unwrap_or(s);
     }
     static SWEDISH: OnceLock<HashMap<&str, &str>> = OnceLock::new();
+    static ROMANIAN: OnceLock<HashMap<&str, &str>> = OnceLock::new();
+    if lang == "ro" {
+        return ROMANIAN.get_or_init(|| ro::TABLE.iter().copied().collect()).get(s).copied().unwrap_or(s);
+    }
     if lang == "ar" {
         return ARABIC.get_or_init(|| ar::TABLE.iter().copied().collect()).get(s).copied().unwrap_or(s);
     }
@@ -167,6 +173,7 @@ pub fn tr_context<'a>(lang: &str, s: &'a str, context: &str) -> &'a str {
         "ja" => ja::CONTEXT,
         "ar" => ar::CONTEXT,
         "sv" => sv::CONTEXT,
+        "ro" => ro::CONTEXT,
         _ => &[],
     };
     let written = |text: &&str| !text.trim().is_empty();
@@ -217,8 +224,22 @@ fn swedish_singular(noun: &str) -> Option<&'static str> {
     }
 }
 
+/// The Romanian plural form for `count` (CLDR): `one` for 1; `few` for 0 and for numbers whose
+/// last two digits are 1–19 ("2 pagini", "101 pagini"); `other` from 20 on, with "de" before the
+/// noun ("20 de pagini").
+fn romanian_form(count: usize, [one, few, other]: [&'static str; 3]) -> &'static str {
+    if count == 1 {
+        one
+    } else if count == 0 || (1..=19).contains(&(count % 100)) {
+        few
+    } else {
+        other
+    }
+}
+
 /// Caption for a counted category, e.g. `count_label("ru", "pages", 5)` is "страниц: 5". Czech
-/// picks the plural form for the count (1, 2–4, other); Swedish the singular for one.
+/// and Romanian pick the plural form for the count (Czech 1, 2–4, other; Romanian see
+/// [`romanian_form`]); Swedish the singular for one.
 pub fn count_label(lang: &str, noun: &str, count: usize) -> String {
     if category_first(lang) {
         return format!("{}: {count}", tr(lang, noun));
@@ -237,6 +258,14 @@ pub fn count_label(lang: &str, noun: &str, count: usize) -> String {
             2..=4 => few,
             _ => other,
         };
+        if !form.trim().is_empty() {
+            return format!("{count} {form}");
+        }
+    }
+    if lang == "ro"
+        && let Some((_, forms)) = ro::PLURALS.iter().find(|(key, _)| *key == noun)
+    {
+        let form = romanian_form(count, *forms);
         if !form.trim().is_empty() {
             return format!("{count} {form}");
         }

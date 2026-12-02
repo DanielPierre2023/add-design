@@ -13,6 +13,7 @@ const LANGUAGE_TABLES: &[(&str, &[(&str, &str)])] = &[
     ("ka", ka::TABLE),
     ("pl", pl::TABLE),
     ("pt-br", pt_br::TABLE),
+    ("ro", ro::TABLE),
     ("ru", ru::TABLE),
     ("sv", sv::TABLE),
     ("uk", uk::TABLE),
@@ -25,6 +26,7 @@ const CONTEXT_TABLES: &[(&str, &[(&str, &str, &str)])] = &[
     ("hu", hu::CONTEXT),
     ("ja", ja::CONTEXT),
     ("pl", pl::CONTEXT),
+    ("ro", ro::CONTEXT),
     ("ru", ru::CONTEXT),
     ("sv", sv::CONTEXT),
     ("uk", uk::CONTEXT),
@@ -657,4 +659,35 @@ fn czech_counts_use_the_plural_form_for_the_number() {
     }
     // A noun without plural forms keeps the plain translation.
     assert_eq!(count_label("cs", "a new noun", 3), "3 a new noun");
+}
+
+/// Romanian counts take the form CLDR gives the number: one for 1, few for 0 and for last two
+/// digits 1–19, and the "de" form from 20 on ("1 pagină", "19 pagini", "20 de pagini", "101 pagini").
+#[test]
+fn romanian_counts_use_the_plural_form_for_the_number() {
+    for (noun, [one, few, other]) in ro::PLURALS {
+        for (n, form) in [(0, few), (1, one), (2, few), (19, few), (20, other), (99, other), (100, other), (101, few), (119, few), (120, other)] {
+            assert_eq!(count_label("ro", noun, n), format!("{n} {form}"), "{noun}");
+        }
+        assert!(other.starts_with("de "), "{noun}: the form from 20 on reads \"de\" before the noun");
+    }
+    // A noun without plural forms keeps the plain translation.
+    assert_eq!(count_label("ro", "a new noun", 3), "3 a new noun");
+}
+
+/// Romanian is written with ș and ț (comma below), never the cedilla forms ş and ţ that old fonts
+/// and keyboards produce, and every row of its catalog is written.
+#[test]
+fn romanian_catalog_uses_comma_below_letters_and_has_no_empty_rows() {
+    let cedilla = ['ş', 'ţ', 'Ş', 'Ţ'];
+    for (key, text) in ro::TABLE {
+        assert!(!text.trim().is_empty(), "{key}");
+        assert!(!text.contains(cedilla), "{key}: {text}");
+    }
+    for (key, scope, text) in ro::CONTEXT {
+        assert!(!text.trim().is_empty() && !text.contains(cedilla), "{key} ({scope})");
+    }
+    for (noun, forms) in ro::PLURALS {
+        assert!(forms.iter().all(|form| !form.trim().is_empty() && !form.contains(cedilla)), "{noun}");
+    }
 }
