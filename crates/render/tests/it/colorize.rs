@@ -5,12 +5,12 @@
 
 use std::sync::Arc;
 
-use designcraft_color::swatch::apply_tint;
-use designcraft_compose::Cache;
-use designcraft_doc::build::NewDocument;
-use designcraft_doc::{Asset, AssetId, Content, Document, Fill, Graphic, Item, ItemId, Shape, SpreadRef, Stroke};
-use designcraft_geom::{Affine, Rect, shapes};
-use designcraft_render::{RenderOptions, Renderer, color_of};
+use add_design_color::swatch::apply_tint;
+use add_design_compose::Cache;
+use add_design_doc::build::NewDocument;
+use add_design_doc::{Asset, AssetId, Content, Document, Fill, Graphic, Item, ItemId, Shape, SpreadRef, Stroke};
+use add_design_geom::{Affine, Rect, shapes};
+use add_design_render::{RenderOptions, Renderer, color_of};
 use image::{ExtendedColorType, ImageEncoder};
 
 const RED: &str = "C=15 M=100 Y=100 K=0";
@@ -40,7 +40,7 @@ fn shown(file: Vec<u8>, fill: Fill) -> Vec<[u8; 4]> {
             name: "a".into(),
             mime: "image/png".into(),
             link: None,
-            data: designcraft_doc::AssetData::embedded(file),
+            data: add_design_doc::AssetData::embedded(file),
             pixels: Some((3, 1)),
             ..Default::default()
         }),

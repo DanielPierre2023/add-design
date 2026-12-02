@@ -9,11 +9,10 @@ def main() -> int:
     here = Path(__file__).resolve().parent
     suite = unittest.TestSuite()
     for name, relative in (
-        ("designcraft_archive_suite", "nightly-archive-tests.py"),
-        ("designcraft_launcher_suite", "nightly-launcher-tests.py"),
-        ("designcraft_plist_suite", "macos/nightly_plist_tests.py"),
-        ("designcraft_release_dispatch_suite", "nightly-release-tests.py"),
-        ("designcraft_mac_sign_suite", "macos/nightly_sign_tests.py"),
+        ("add_design_archive_suite", "nightly-archive-tests.py"),
+        ("add_design_launcher_suite", "nightly-launcher-tests.py"),
+        ("add_design_plist_suite", "macos/nightly_plist_tests.py"),
+        ("add_design_mac_sign_suite", "macos/nightly_sign_tests.py"),
     ):
         spec = importlib.util.spec_from_file_location(name, here / relative)
         module = importlib.util.module_from_spec(spec)

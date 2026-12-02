@@ -1,9 +1,9 @@
 //! Interactive PDF: hyperlink annotations (frames and text ranges → URLs, e-mail, pages) and the
 //! bookmark outline.
 
+use add_design_doc::{Bookmark, Document, HyperlinkDest, HyperlinkSource, SpreadRef};
+use add_design_geom::{Affine, Rect};
 use craft_pdf::write::backend as krilla;
-use designcraft_doc::{Bookmark, Document, HyperlinkDest, HyperlinkSource, SpreadRef};
-use designcraft_geom::{Affine, Rect};
 use krilla::action::{Action, LinkAction};
 use krilla::annotation::{Annotation, LinkAnnotation, Target};
 use krilla::destination::XyzDestination;
@@ -13,9 +13,9 @@ use crate::export::Sheet;
 
 /// A URL a PDF link annotation may carry. Only ordinary web and mail schemes are written; a
 /// `javascript:`, `data:`, `file:` or custom scheme is left out rather than embedded in the PDF
-/// (audit: DesignCraft #4).
+/// (audit: ADD Design #4).
 fn allowed_link(url: &str) -> Option<&str> {
-    designcraft_doc::is_safe_link_url(url).then_some(url)
+    add_design_doc::is_safe_link_url(url).then_some(url)
 }
 
 /// Index of the output sheet showing absolute page `abs`.
@@ -26,7 +26,7 @@ pub(crate) fn sheet_of_page(doc: &Document, sheets: &[Sheet], abs: usize) -> Opt
 }
 
 /// Spread-space rectangles covered by a hyperlink source on spread `si`.
-fn source_rects(doc: &Document, cache: &designcraft_compose::Cache, src: &HyperlinkSource, si: usize) -> Vec<Rect> {
+fn source_rects(doc: &Document, cache: &add_design_compose::Cache, src: &HyperlinkSource, si: usize) -> Vec<Rect> {
     match src {
         HyperlinkSource::Item { id } => match (doc.find(*id), doc.item(*id)) {
             (Some(loc), Some(it)) if loc.spread == SpreadRef::Doc(si) => vec![doc.parent_xf(&loc).transform_rect_bbox(it.bounds())],
@@ -41,8 +41,7 @@ fn source_rects(doc: &Document, cache: &designcraft_compose::Cache, src: &Hyperl
                     Some(loc) if loc.spread == SpreadRef::Doc(si) => doc.parent_xf(&loc) * doc.text_xf(it),
                     Some(_) => continue,
                     None => {
-                        let Some(placement) =
-                            designcraft_compose::frame_placement_with(doc, *story, ft.frame, &mut |host| cache.get(doc, host, None))
+                        let Some(placement) = add_design_compose::frame_placement_with(doc, *story, ft.frame, &mut |host| cache.get(doc, host, None))
                         else {
                             continue;
                         };
@@ -165,7 +164,7 @@ mod visual_link_tests {
 }
 
 /// Link annotations for the sheet at `idx`.
-pub(crate) fn annotations(doc: &Document, cache: &designcraft_compose::Cache, sheets: &[Sheet], idx: usize) -> Vec<Annotation> {
+pub(crate) fn annotations(doc: &Document, cache: &add_design_compose::Cache, sheets: &[Sheet], idx: usize) -> Vec<Annotation> {
     let sh = &sheets[idx];
     let mut out = Vec::new();
     for h in &doc.hyperlinks {
@@ -215,7 +214,7 @@ pub(crate) fn annotations(doc: &Document, cache: &designcraft_compose::Cache, sh
             (r.y1 - sh.media.y0) as f32,
         );
         let Some(rect) = rect.filter(|_| r.width() > 0.0 && r.height() > 0.0) else { continue };
-        use designcraft_doc::ButtonAction as B;
+        use add_design_doc::ButtonAction as B;
         let total = doc.page_count();
         let page = match action {
             B::GoToUrl { url } => {
@@ -240,9 +239,9 @@ pub(crate) fn annotations(doc: &Document, cache: &designcraft_compose::Cache, sh
     if doc.stories.values().any(|st| !st.xrefs.is_empty()) {
         let index = cache.xref_index(doc);
         for st in doc.stories.values().filter(|st| !st.xrefs.is_empty()) {
-            for ((pos, _), x) in st.text.match_indices(designcraft_doc::XREF_MARK).zip(&st.xrefs) {
+            for ((pos, _), x) in st.text.match_indices(add_design_doc::XREF_MARK).zip(&st.xrefs) {
                 let Some(i) = index.page_index(x.target).and_then(|p| sheet_of_page(doc, sheets, p)) else { continue };
-                let src = HyperlinkSource::Text { story: st.id, start: pos, end: pos + designcraft_doc::XREF_MARK.len_utf8() };
+                let src = HyperlinkSource::Text { story: st.id, start: pos, end: pos + add_design_doc::XREF_MARK.len_utf8() };
                 for r in source_rects(doc, cache, &src, sh.spread) {
                     let r = r.intersect(sh.bleed);
                     let rect = krilla::geom::Rect::from_ltrb(

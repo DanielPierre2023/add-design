@@ -1,59 +1,41 @@
-# DesignCraft app icon
+# ADD Design app icon
 
-**A calico cat wearing a polka-dot scarf**, as an engraving-style head-and-shoulders portrait in the
-Crafting Apps' owl-template framing: a full-bleed colour field, the cat in three-quarter view, its
-shoulders running off the bottom edge.
+The ADD brand mark for ADD Design, made by ADD Individual Solutions Ltd: the letters "ADD" in white
+over a gold bar, on a rounded navy tile, in the ADD brand colours (navy `#0504AA`, gold `#E8A731`
+fading to `#C48A18`), with the app's own label, **DESIGN**, in gold capitals under the bar so the
+ADD apps can be told apart in ADD Launcher. Every ADD app uses the same mark with its own label. It
+replaces DesignCraft's calico-cat icon, which is not part of this fork.
 
-## Palette
+The letters ("ADD" and the label) are outlines of glyphs from **Fraunces** ExtraBold (800),
+converted to paths so no font is embedded or needed at runtime. Fraunces is Copyright 2020 The
+Fraunces Project Authors (github.com/undercasetype/Fraunces) and licensed under the SIL Open Font
+License 1.1, which allows its glyphs to be used in artwork such as logos and icons. The icon itself
+is covered by the repository's MIT OR Apache-2.0 license; the ADD name and mark are ADD Individual
+Solutions Ltd's.
 
-Exactly three colours:
+## Label
 
-| Colour | Hex | Used for |
-|---|---|---|
-| Ink | `#0b0b0c` | Line work and contour |
-| Paper | `#efe9dc` | The figure (the cat and its scarf) |
-| DesignCraft green (app colour) | `#7bb51c` | The full-bleed background field |
-
-## Geometry
-
-A 512 × 512 viewBox, clipped to a rounded square with `rx=112`. Windows and Linux use the full tile. The
-macOS icons (`.icns`, `designcraft-macos-512.png`) sit on Apple's grid: an 824/1024 body with a
-transparent margin.
-
-## Provenance
-
-The owner drew the cat in ArtCraft. `designcraft.svg` is traced from the drawing at 2048 px and
-`designcraft-small.svg` at 1024 px.
+The label is drawn from Fraunces ExtraBold outlines (overlaps removed with fontTools), cap height
+46 units, letter spacing 0.14 em, baseline at y = 374, fill `#E8A731`, centred on the glyphs'
+advance widths. A label whose advance width is over 300 units is scaled down to 300; DESIGN is
+(scale 0.943). The mark ("ADD" and the bar) is moved up 44 units so the whole group stays centred
+on the tile. At 16–24 px a label is unreadable, so those sizes use the plain mark. The 128 px render
+is pixel-identical to ADD Launcher's copy (`crates/core/assets/app-icons/add-design.png` in
+DanielPierre2023/craft-launcher).
 
 ## Files
 
-| File | Use |
-|---|---|
-| `designcraft.svg` | Canonical artwork (about 680 KB) |
-| `designcraft-small.svg` | Lighter vector (about 350 KB); also `hicolor/scalable` |
-| `designcraft-1024.png` | 1024 px render of the full tile |
-| `designcraft-macos-512.png` | Runtime Dock icon on macOS (embedded by `apps/designcraft`) |
-| `designcraft.icns` | macOS bundle icon (`CFBundleIconFile`) |
-| `designcraft.ico` | Windows exe icon, 16–256 px (embedded by `apps/designcraft/build.rs`) |
-| `hicolor/<size>/apps/ai.storyteller.designcraft.png` | Linux icon theme, 16–512 px; the 256 px one is also the runtime window icon on Windows and Linux |
-| `hicolor/scalable/apps/ai.storyteller.designcraft.svg` | Linux scalable icon |
-| `LICENSE.txt` | MIT OR Apache-2.0 |
+- `add-design.svg`: the master SVG with the DESIGN label (512 grid, corner radius 110), also the
+  hicolor scalable icon.
+- `add-design-small.svg`: the plain ADD mark without a label, rendered for the 16–24 px sizes and
+  drawn in the app's About window and start screen.
+- `add-design-1024.png`, `add-design.ico` (16–256 px), `add-design.icns`: renders for the platforms.
+- `add-design-macos-512.png`: the runtime macOS Dock icon, on Apple's icon grid (tile body 824 of
+  1024 px).
+- `hicolor/<size>/apps/com.addindividualsolutions.add-design.png`: Linux theme icons, 16–512 px;
+  the 256 px one is also the runtime window icon on Windows and Linux.
+- `add-design-nightly.png` (256 px), `add-design-nightly-1024.png`, `add-design-nightly.ico`,
+  `add-design-nightly.icns`: the Nightly channel's variant, the same mark on a darker navy tile
+  (`#02015C`).
 
-The app ID is `ai.storyteller.designcraft`. It's used for the hicolor icon names, the Wayland app ID and
-`packaging/linux/ai.storyteller.designcraft.desktop`.
-
-## Regenerate
-
-Edit `designcraft.svg` (or `designcraft-small.svg`), then run `packaging/icons.sh`. It needs `resvg`, and
-`iconutil` for the `.icns` (macOS only). It packs the `.ico` with `cargo xtask ico`.
-
-## Nightly channel
-
-`designcraft-nightly.png`, `-1024.png`, `.ico` and `.icns` are the Launcher Nightly's icons. They keep
-the artwork, alpha and Mac padding unchanged and change only the background field, from the app
-green `#7bb51c` to the deeper `#26400f`; there is no letter badge or crescent, and the app and the
-Launcher identify the channel in text. The 1024 master is derived from the native 1024 tile onto
-Apple's 824/1024 grid, never upscaled from 256. Hashes, the palette-fit method and the container
-members are in [`nightly-provenance.json`](nightly-provenance.json); the stable files are not
-recoloured. `build.rs` embeds `designcraft-nightly.ico` into a nightly `designcraft.exe`, and the
-nightly bundle uses `designcraft-nightly.icns`.
+All renders come from the two SVGs (`packaging/icons.sh`, rendered with librsvg's `rsvg-convert`).

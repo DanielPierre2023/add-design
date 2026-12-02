@@ -324,7 +324,7 @@ pub(super) const TABLE: &[(&str, [&str; 5])] = &[
     ),
     ("Minimize", ["Minimieren", "Réduire", "Minimizar", "最小化", "最小化"]),
     ("Collapse to Icons", ["Auf Symbole minimieren", "Réduire en icônes", "Contraer a iconos", "アイコンパネルに折りたたむ", "折叠为图标"]),
-    // Docking chrome (craft-ui labels in DesignCraft's wording, `panel_docking::DOCK_LABELS`).
+    // Docking chrome (craft-ui labels in ADD Design's wording, `panel_docking::DOCK_LABELS`).
     ("Group with", ["Gruppieren mit", "Grouper avec", "Agrupar con", "次とグループ化", "编组到"]),
     ("Panels", ["Bedienfelder", "Panneaux", "Paneles", "パネル", "面板"]),
     (
@@ -1973,8 +1973,8 @@ pub(super) const TABLE: &[(&str, [&str; 5])] = &[
         ["Spreads of up to 10 pages", "Planches de 10 pages maximum", "Spreads of up to 10 pages", "Spreads of up to 10 pages", "最多10页的跨页"],
     ),
     ("for", ["for", "pour", "por", "に対して", "行"]),
-    ("About DesignCraft", ["About DesignCraft", "À propos de DesignCraft", "About DesignCraft", "About DesignCraft", "关于 DesignCraft"]),
-    ("Quit DesignCraft", ["DesignCraft beenden", "Quitter DesignCraft", "Salir de DesignCraft", "DesignCraft を終了", "退出 DesignCraft"]),
+    ("About ADD Design", ["About ADD Design", "À propos de ADD Design", "About ADD Design", "About ADD Design", "关于 ADD Design"]),
+    ("Quit ADD Design", ["ADD Design beenden", "Quitter ADD Design", "Salir de ADD Design", "ADD Design を終了", "退出 ADD Design"]),
     ("Accept All Changes", ["Accept All Changes", "Accepter toutes les modifications", "Accept All Changes", "Accept All Changes", "接受所有更改"]),
     ("Activate Document", ["Activate Document", "Activer le document", "Activate Document", "Activate Document", "激活文档"]),
     ("Add Anchor Point", ["Add Anchor Point", "Ajouter un point d'ancrage", "Add Anchor Point", "Add Anchor Point", "添加锚点"]),
@@ -2034,11 +2034,6 @@ pub(super) const TABLE: &[(&str, [&str; 5])] = &[
         "Apply Parent to Pages…",
         ["Apply Parent to Pages…", "Appliquer le gabarit aux pages…", "Apply Parent to Pages…", "Apply Parent to Pages…", "将主页应用于页面…"],
     ),
-    (
-        "ArtCraft App Page…",
-        ["ArtCraft App Page…", "Page de l'application ArtCraft…", "ArtCraft App Page…", "ArtCraft App Page…", "ArtCraft 应用页面…"],
-    ),
-    ("ArtCraft Website…", ["ArtCraft Website…", "Site web d'ArtCraft…", "ArtCraft Website…", "ArtCraft Website…", "ArtCraft 网站…"]),
     ("Attributes", ["Attributes", "Attributs", "Attributes", "Attributes", "属性"]),
     ("Bevel and Emboss", ["Bevel and Emboss", "Biseautage et estampage", "Bevel and Emboss", "Bevel and Emboss", "斜面和浮雕"]),
     ("Buttons", ["Buttons", "Boutons", "Buttons", "Buttons", "按钮"]),
@@ -2055,10 +2050,6 @@ pub(super) const TABLE: &[(&str, [&str; 5])] = &[
     ("Close Library", ["Close Library", "Fermer la bibliothèque", "Close Library", "Close Library", "关闭库"]),
     ("Collect", ["Collect", "Collecter", "Collect", "Collect", "收集"]),
     ("Color Settings…", ["Color Settings…", "Réglages des couleurs…", "Color Settings…", "Color Settings…", "颜色设置…"]),
-    (
-        "Community & Project Links",
-        ["Community & Project Links", "Communauté et liens du projet", "Community & Project Links", "Community & Project Links", "社区与项目链接"],
-    ),
     ("Compress images", ["Bilder komprimieren", "Compresser les images", "Comprimir imágenes", "画像を圧縮", "压缩图像"]),
     ("Compression", ["Komprimierung", "Compression", "Compresión", "圧縮", "压缩"]),
     ("Conditions", ["Conditions", "Conditions", "Conditions", "Conditions", "条件"]),
@@ -2189,12 +2180,8 @@ pub(super) const TABLE: &[(&str, [&str; 5])] = &[
     ),
     ("Delete Workspace…", ["Delete Workspace…", "Supprimer l'espace de travail…", "Delete Workspace…", "Delete Workspace…", "删除工作区…"]),
     (
-        "DesignCraft Website…",
-        ["DesignCraft Website…", "Site web de DesignCraft…", "DesignCraft Website…", "DesignCraft Website…", "DesignCraft 网站…"],
-    ),
-    (
-        "DesignCraft on GitHub…",
-        ["DesignCraft on GitHub…", "DesignCraft sur GitHub…", "DesignCraft on GitHub…", "DesignCraft on GitHub…", "DesignCraft 在 GitHub 上…"],
+        "ADD Design on GitHub…",
+        ["ADD Design on GitHub…", "ADD Design sur GitHub…", "ADD Design on GitHub…", "ADD Design on GitHub…", "ADD Design 在 GitHub 上…"],
     ),
     (
         "Detach All Objects from Parent",
@@ -2403,16 +2390,6 @@ pub(super) const TABLE: &[(&str, [&str; 5])] = &[
     (
         "Interface Color Theme",
         ["Interface Color Theme", "Thème de couleur de l'interface", "Interface Color Theme", "Interface Color Theme", "界面颜色主题"],
-    ),
-    (
-        "Join the ArtCraft Discord…",
-        [
-            "Join the ArtCraft Discord…",
-            "Rejoindre le Discord d'ArtCraft…",
-            "Join the ArtCraft Discord…",
-            "Join the ArtCraft Discord…",
-            "加入 ArtCraft Discord…",
-        ],
     ),
     ("Last Object Below", ["Last Object Below", "Dernier objet en dessous", "Last Object Below", "Last Object Below", "下方最后一个对象"]),
     ("Library Contents", ["Library Contents", "Contenu de la bibliothèque", "Library Contents", "Library Contents", "库内容"]),
@@ -3051,7 +3028,7 @@ pub(super) const TABLE: &[(&str, [&str; 5])] = &[
         ["Cross-Reference Format", "Format de référence croisée", "Cross-Reference Format", "Cross-Reference Format", "交叉引用格式"],
     ),
     ("Delete Workspace", ["Delete Workspace", "Supprimer l'espace de travail", "Delete Workspace", "Delete Workspace", "删除工作区"]),
-    ("DesignCraft", ["DesignCraft", "DesignCraft", "DesignCraft", "DesignCraft", "DesignCraft"]),
+    ("ADD Design", ["ADD Design", "ADD Design", "ADD Design", "ADD Design", "ADD Design"]),
     ("Display Performance", ["Display Performance", "Performances d'affichage", "Display Performance", "Display Performance", "显示性能"]),
     ("Document Grid", ["Document Grid", "Grille du document", "Document Grid", "Document Grid", "文档网格"]),
     (
@@ -3100,20 +3077,9 @@ pub(super) const TABLE: &[(&str, [&str; 5])] = &[
     ("Hyphens and Dashes", ["Hyphens and Dashes", "Traits d'union et tirets", "Hyphens and Dashes", "Hyphens and Dashes", "连字符和破折号"]),
     ("Interactive", ["Interactive", "Interactif", "Interactive", "Interactive", "交互式"]),
     ("Invert", ["Invert", "Inverser", "Invert", "Invert", "反相"]),
-    (
-        "Join the ArtCraft community",
-        [
-            "Join the ArtCraft community",
-            "Rejoindre la communauté ArtCraft",
-            "Join the ArtCraft community",
-            "Join the ArtCraft community",
-            "加入 ArtCraft 社区",
-        ],
-    ),
     ("Keyboard Increments", ["Keyboard Increments", "Incréments au clavier", "Keyboard Increments", "Keyboard Increments", "键盘增量"]),
     ("Liquid guides", ["Liquid guides", "Repères liquides", "Liquid guides", "Liquid guides", "自适应参考线"]),
     ("Markers", ["Markers", "Marqueurs", "Markers", "Markers", "标记"]),
-    ("More ArtCraft apps", ["More ArtCraft apps", "Autres applications ArtCraft", "More ArtCraft apps", "More ArtCraft apps", "更多 ArtCraft 应用"]),
     ("Nested Line Styles", ["Nested Line Styles", "Styles de ligne imbriqués", "Nested Line Styles", "Nested Line Styles", "嵌套行样式"]),
     ("Nested Styles", ["Nested Styles", "Styles imbriqués", "Nested Styles", "Nested Styles", "嵌套样式"]),
     (
@@ -3238,16 +3204,6 @@ pub(super) const TABLE: &[(&str, [&str; 5])] = &[
         ],
     ),
     ("Page · PPI", ["Page · PPI", "Page · PPP", "Page · PPI", "Page · PPI", "页面 · PPI"]),
-    (
-        "Part of the ArtCraft suite of open creative tools.",
-        [
-            "Part of the ArtCraft suite of open creative tools.",
-            "Fait partie de la suite ArtCraft d'outils créatifs ouverts.",
-            "Part of the ArtCraft suite of open creative tools.",
-            "Part of the ArtCraft suite of open creative tools.",
-            "ArtCraft 开源创意工具套件的一部分。",
-        ],
-    ),
     ("Pasteboard Options", ["Pasteboard Options", "Options de la table de montage", "Pasteboard Options", "Pasteboard Options", "粘贴板选项"]),
     ("Paths", ["Paths", "Tracés", "Paths", "Paths", "路径"]),
     (
@@ -3411,8 +3367,8 @@ pub(super) const TABLE: &[(&str, [&str; 5])] = &[
     ("Utilities", ["Utilities", "Utilitaires", "Utilities", "Utilities", "实用程序"]),
     ("Variable Font", ["Variable Font", "Police variable", "Variable Font", "Variable Font", "可变字体"]),
     (
-        "Welcome to DesignCraft",
-        ["Welcome to DesignCraft", "Bienvenue dans DesignCraft", "Welcome to DesignCraft", "Welcome to DesignCraft", "欢迎使用 DesignCraft"],
+        "Welcome to ADD Design",
+        ["Welcome to ADD Design", "Bienvenue dans ADD Design", "Welcome to ADD Design", "Welcome to ADD Design", "欢迎使用 ADD Design"],
     ),
     ("When Scaling", ["When Scaling", "Lors du redimensionnement", "When Scaling", "When Scaling", "缩放时"]),
     ("[Basic] (working) ▾", ["[Basic] (working) ▾", "[De base] (de travail) ▾", "[Basic] (working) ▾", "[Basic] (working) ▾", "[基本] (工作区) ▾"]),
@@ -3427,16 +3383,6 @@ pub(super) const TABLE: &[(&str, [&str; 5])] = &[
             "[None] — choose a colour on the ramp.",
             "[None] — choose a colour on the ramp.",
             "[无] — 在色带上选择一种颜色。",
-        ],
-    ),
-    (
-        "discord.gg/artcraft — help, feedback and show-and-tell",
-        [
-            "discord.gg/artcraft — help, feedback and show-and-tell",
-            "discord.gg/artcraft : aide, retours et présentation de vos créations",
-            "discord.gg/artcraft — help, feedback and show-and-tell",
-            "discord.gg/artcraft — help, feedback and show-and-tell",
-            "discord.gg/artcraft — 帮助、反馈和展示",
         ],
     ),
     (
@@ -4382,7 +4328,6 @@ pub(super) const TABLE: &[(&str, [&str; 5])] = &[
         "Include Stroke Weight",
         ["Include Stroke Weight", "Inclure l'épaisseur du contour", "Include Stroke Weight", "Include Stroke Weight", "包含描边粗细"],
     ),
-    ("Join our Discord", ["Join our Discord", "Rejoindre notre Discord", "Join our Discord", "Join our Discord", "加入我们的 Discord 社区"]),
     ("Keep Violations", ["Keep Violations", "Infractions d'enchaînement", "Keep Violations", "Keep Violations", "保持选项违规"]),
     (
         "Overprint [Black] Swatch at 100%",
@@ -5101,4 +5046,28 @@ pub(super) const TABLE: &[(&str, [&str; 5])] = &[
             "按字母顺序排列条目",
         ],
     ),
+    ("Feedback", ["Feedback", "Commentaires", "Comentarios", "フィードバック", "反馈"]),
+    ("Report a problem", ["Problem melden", "Signaler un problème", "Informar de un problema", "問題を報告", "报告问题"]),
+    ("Help and feedback", ["Hilfe und Feedback", "Aide et commentaires", "Ayuda y comentarios", "ヘルプとフィードバック", "帮助与反馈"]),
+    (
+        "Report a problem or follow development on GitHub.",
+        [
+            "Melden Sie ein Problem oder verfolgen Sie die Entwicklung auf GitHub.",
+            "Signalez un problème ou suivez le développement sur GitHub.",
+            "Informe de un problema o siga el desarrollo en GitHub.",
+            "問題を報告するか、GitHub で開発の状況をご覧ください。",
+            "报告问题，或在 GitHub 上关注开发进展。",
+        ],
+    ),
+    (
+        "Made by ADD Individual Solutions Ltd, based on DesignCraft.",
+        [
+            "Von ADD Individual Solutions Ltd, auf Grundlage von DesignCraft.",
+            "Réalisé par ADD Individual Solutions Ltd, d'après DesignCraft.",
+            "Creado por ADD Individual Solutions Ltd a partir de DesignCraft.",
+            "ADD Individual Solutions Ltd が DesignCraft を基に制作。",
+            "由 ADD Individual Solutions Ltd 基于 DesignCraft 制作。",
+        ],
+    ),
+    ("Project Links", ["Projektlinks", "Liens du projet", "Enlaces del proyecto", "プロジェクトのリンク", "项目链接"]),
 ];

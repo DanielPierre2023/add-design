@@ -1,0 +1,28 @@
+[package]
+name = "add-design-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "add-design-cli"
+path = "src/main.rs"
+
+[dependencies]
+add-design-engine = { workspace = true }
+add-design-render = { workspace = true }
+add-design-doc = { workspace = true }
+add-design-geom = { workspace = true }
+add-design-color = { workspace = true }
+add-design-compose = { workspace = true }
+add-design-format = { workspace = true }
+add-design-pdf = { workspace = true }
+add-design-mcp = { workspace = true }
+craft-file-formats = { workspace = true }
+craft-image-codecs = { workspace = true }
+image = { workspace = true }
+serde_json = { workspace = true }

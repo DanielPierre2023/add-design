@@ -17,7 +17,7 @@ from nightly_paths import OwnedBuildRoot
 
 MAX_TEMPLATE_BYTES = 256 * 1024
 
-IDENTIFIER = "ai.storyteller.designcraft.nightly"
+IDENTIFIER = "com.addindividualsolutions.add-design.nightly"
 ASSOCIATIONS = ("CFBundleDocumentTypes", "CFBundleURLTypes", "UTExportedTypeDeclarations", "UTImportedTypeDeclarations")
 VERSION = re.compile(r"([0-9]+\.[0-9]+\.[0-9]+)-nightly\.([0-9]{8})\.[0-9]+\.[0-9]+\.g([0-9a-f]{12})\Z")
 
@@ -33,15 +33,15 @@ def render(template: bytes, version: str, commit: str) -> bytes:
     for key in ASSOCIATIONS:
         data.pop(key, None)
     data.update(
-        CFBundleDisplayName="DesignCraft Nightly",
-        CFBundleName="DesignCraft Nightly",
+        CFBundleDisplayName="ADD Design Nightly",
+        CFBundleName="ADD Design Nightly",
         CFBundleIdentifier=IDENTIFIER,
-        CFBundleExecutable="DesignCraft",
-        CFBundleIconFile="designcraft-nightly",
+        CFBundleExecutable="ADD Design",
+        CFBundleIconFile="add-design-nightly",
         CFBundleShortVersionString=match[1],
         CFBundleVersion=match[1],
-        DesignCraftVersion=version,
-        DesignCraftBuildCommit=commit,
+        AddDesignVersion=version,
+        AddDesignBuildCommit=commit,
     )
     return plistlib.dumps(data, fmt=plistlib.FMT_XML, sort_keys=False)
 

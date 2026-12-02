@@ -724,8 +724,8 @@ mod tests {
 
     #[test]
     fn inline_resources_inherited_pages_preserved_existing_and_cyclic_forms() {
-        let generic = designcraft_color::cms::Cms::new(&designcraft_color::cms::ColorSettings {
-            cmyk: designcraft_color::cms::GENERIC_CMYK.into(),
+        let generic = add_design_color::cms::Cms::new(&add_design_color::cms::ColorSettings {
+            cmyk: add_design_color::cms::GENERIC_CMYK.into(),
             ..Default::default()
         })
         .unwrap();

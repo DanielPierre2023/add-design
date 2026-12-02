@@ -56,11 +56,11 @@ pub fn make_proxy(bytes: &[u8], page: u32) -> Option<ProxyImage> {
 
 /// Decode `bytes`, through reduced decoding when it still leaves at least [`MAX_SIDE_PX`].
 fn decode_for_proxy(bytes: &[u8], page: u32) -> Option<Pixmap> {
-    if page == 0 && designcraft_images::supports_reduced_decode(bytes) {
+    if page == 0 && add_design_images::supports_reduced_decode(bytes) {
         let (w, h) = image_size(bytes)?;
         let long = w.max(h);
         let mut shrink = 0u8;
-        while shrink < designcraft_images::MAX_REDUCED_SHRINK && (long >> (shrink + 1)) >= MAX_SIDE_PX {
+        while shrink < add_design_images::MAX_REDUCED_SHRINK && (long >> (shrink + 1)) >= MAX_SIDE_PX {
             shrink += 1;
         }
         if shrink > 0

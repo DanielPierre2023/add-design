@@ -13,6 +13,7 @@ const LANGUAGE_TABLES: &[(&str, &[(&str, &str)])] = &[
     ("ka", ka::TABLE),
     ("pl", pl::TABLE),
     ("pt-br", pt_br::TABLE),
+    ("ro", ro::TABLE),
     ("ru", ru::TABLE),
     ("sv", sv::TABLE),
     ("uk", uk::TABLE),
@@ -25,6 +26,7 @@ const CONTEXT_TABLES: &[(&str, &[(&str, &str, &str)])] = &[
     ("hu", hu::CONTEXT),
     ("ja", ja::CONTEXT),
     ("pl", pl::CONTEXT),
+    ("ro", ro::CONTEXT),
     ("ru", ru::CONTEXT),
     ("sv", sv::CONTEXT),
     ("uk", uk::CONTEXT),
@@ -122,7 +124,7 @@ fn hungarian_catalog_preserves_placeholders_context_and_counts() {
 #[test]
 fn hungarian_catalog_glyphs_exist_in_the_bundled_ui_fonts() {
     let definitions = crate::theme::font_definitions(&[], "hu");
-    let db = designcraft_fonts::FontDb::with_font_dirs(Vec::new());
+    let db = add_design_fonts::FontDb::with_font_dirs(Vec::new());
     db.set_system_fallback(false);
     let letters: std::collections::BTreeSet<_> = hu::TABLE
         .iter()
@@ -147,7 +149,7 @@ fn hungarian_catalog_glyphs_exist_in_the_bundled_ui_fonts() {
         "Hungarian glyph coverage: {} Latin catalog letters, including ŐőŰű, in Source Sans 3 Regular/Semibold and JetBrains Mono Regular; no system/craft fallback",
         letters.len()
     );
-    if let Some(dir) = std::env::var_os("DESIGNCRAFT_HU_REVIEW_SHOTS") {
+    if let Some(dir) = std::env::var_os("ADD_DESIGN_HU_REVIEW_SHOTS") {
         let mut h = egui_kittest::Harness::builder().with_size(egui::vec2(820.0, 260.0)).build_ui_state(
             |ui, ready: &mut bool| {
                 if !*ready {
@@ -175,7 +177,7 @@ fn hungarian_catalog_glyphs_exist_in_the_bundled_ui_fonts() {
         );
         h.run_steps(3);
         h.render().unwrap().save(std::path::Path::new(&dir).join("hungarian-bundled-ui-fonts.png")).unwrap();
-        let mut app = crate::DesignApp::new(designcraft_engine::Session::new(), crate::Services::default());
+        let mut app = crate::DesignApp::new(add_design_engine::Session::new(), crate::Services::default());
         app.ui.language = "hu".into();
         app.run("file.new", serde_json::json!({"pages": 1})).unwrap();
         app.run(
@@ -188,7 +190,7 @@ fn hungarian_catalog_glyphs_exist_in_the_bundled_ui_fonts() {
         app.run("type.char", serde_json::json!({"attrs": {"fontFamily": "Source Sans 3", "size": 28}})).unwrap();
         app.run("window.panel.activate", serde_json::json!({"panel": "character"})).unwrap();
         let mut interface = crate::test_window::open(app, egui::vec2(1400.0, 900.0));
-        interface.render().unwrap().save(std::path::Path::new(&dir).join("designcraft-hungarian-interface.png")).unwrap();
+        interface.render().unwrap().save(std::path::Path::new(&dir).join("add-design-hungarian-interface.png")).unwrap();
     }
 }
 
@@ -486,7 +488,7 @@ fn only_arabic_lays_out_right_to_left() {
 #[test]
 fn only_built_in_style_and_workspace_names_are_translated() {
     for (code, _) in LANGUAGES {
-        for name in [designcraft_doc::NO_PARA_STYLE, designcraft_doc::BASIC_PARAGRAPH, designcraft_doc::NO_CHAR_STYLE] {
+        for name in [add_design_doc::NO_PARA_STYLE, add_design_doc::BASIC_PARAGRAPH, add_design_doc::NO_CHAR_STYLE] {
             assert_eq!(style_name(code, name), tr(code, name), "{code}");
         }
         assert_eq!(workspace_name(code, "Essentials"), tr(code, "Essentials"), "{code}");
@@ -517,16 +519,15 @@ fn category_first_counts_put_the_category_before_every_number() {
 fn interface_strings() -> HashSet<&'static str> {
     let mut keys = HashSet::new();
     // Command labels and menu names reach `tr` from the engine and the UI command table.
-    for spec in designcraft_engine::command_specs() {
+    for spec in add_design_engine::command_specs() {
         keys.insert(spec.label);
         keys.extend(spec.menu.iter().copied());
     }
     keys.extend(crate::menus::UI_COMMANDS.iter().map(|(_, label, _, _)| *label));
     // Tool names reach `tr` from the Tools panel.
-    keys.extend(designcraft_tools::TOOL_GROUPS.iter().flat_map(|group| group.iter()).map(|tool| tool.label));
-    // So do the About window's tab names, app descriptions and the credits' column and sort labels.
+    keys.extend(add_design_tools::TOOL_GROUPS.iter().flat_map(|group| group.iter()).map(|tool| tool.label));
+    // So do the About window's tab names and the credits' column and sort labels.
     keys.extend(crate::about::ABOUT_TABS);
-    keys.extend(crate::about::SIBLINGS.iter().map(|(_, _, what)| *what));
     keys.extend(crate::credits::NameMode::ALL.iter().map(|mode| mode.label()));
     keys.extend(crate::credits::SortKey::ALL.iter().flat_map(|key| [key.label().0, key.label().1]));
     // Docking chrome labels reach `tr` through craft-ui's localizer.
@@ -535,6 +536,12 @@ fn interface_strings() -> HashSet<&'static str> {
     keys.extend(crate::new_document::NEW_DOCUMENT_UNITS.map(|unit| unit.label()));
     // UI labels passed to `tr` that no other catalog has yet.
     keys.extend([
+        // ADD Design's help and feedback links (title bar, start screen, About).
+        "Feedback",
+        "Help and feedback",
+        "Made by ADD Individual Solutions Ltd, based on DesignCraft.",
+        "Report a problem",
+        "Report a problem or follow development on GitHub.",
         "Auto-Sizing",
         "Color Theme",
         "Imported {count} shortcuts from “{set}”; {unmatched} items not matched, {unreadable} unreadable.",
@@ -594,7 +601,7 @@ fn interface_strings() -> HashSet<&'static str> {
         "Auto Rename",
         "Character Style",
         "Company",
-        "DesignCraft page",
+        "ADD Design page",
         "Equal fixed heights for the selected rows; cell text may become overset.",
         "Found",
         "Grab bag",
@@ -652,4 +659,35 @@ fn czech_counts_use_the_plural_form_for_the_number() {
     }
     // A noun without plural forms keeps the plain translation.
     assert_eq!(count_label("cs", "a new noun", 3), "3 a new noun");
+}
+
+/// Romanian counts take the form CLDR gives the number: one for 1, few for 0 and for last two
+/// digits 1–19, and the "de" form from 20 on ("1 pagină", "19 pagini", "20 de pagini", "101 pagini").
+#[test]
+fn romanian_counts_use_the_plural_form_for_the_number() {
+    for (noun, [one, few, other]) in ro::PLURALS {
+        for (n, form) in [(0, few), (1, one), (2, few), (19, few), (20, other), (99, other), (100, other), (101, few), (119, few), (120, other)] {
+            assert_eq!(count_label("ro", noun, n), format!("{n} {form}"), "{noun}");
+        }
+        assert!(other.starts_with("de "), "{noun}: the form from 20 on reads \"de\" before the noun");
+    }
+    // A noun without plural forms keeps the plain translation.
+    assert_eq!(count_label("ro", "a new noun", 3), "3 a new noun");
+}
+
+/// Romanian is written with ș and ț (comma below), never the cedilla forms ş and ţ that old fonts
+/// and keyboards produce, and every row of its catalog is written.
+#[test]
+fn romanian_catalog_uses_comma_below_letters_and_has_no_empty_rows() {
+    let cedilla = ['ş', 'ţ', 'Ş', 'Ţ'];
+    for (key, text) in ro::TABLE {
+        assert!(!text.trim().is_empty(), "{key}");
+        assert!(!text.contains(cedilla), "{key}: {text}");
+    }
+    for (key, scope, text) in ro::CONTEXT {
+        assert!(!text.trim().is_empty() && !text.contains(cedilla), "{key} ({scope})");
+    }
+    for (noun, forms) in ro::PLURALS {
+        assert!(forms.iter().all(|form| !form.trim().is_empty() && !form.contains(cedilla)), "{noun}");
+    }
 }

@@ -1,4 +1,4 @@
-use designcraft_engine::Session;
+use add_design_engine::Session;
 use serde_json::json;
 
 fn library_failure(command: &str) {

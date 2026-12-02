@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <?ifndef HasCraftFontLicences ?>
+  <?define HasCraftFontLicences=0 ?>
+  <?endif?>
+  <Package Name="ADD Design" Manufacturer="ADD Individual Solutions Ltd" Version="$(var.Version)" UpgradeCode="C2BE6554-F6BA-4878-9F65-A385351C9958" Scope="perUserOrMachine" Compressed="yes" Language="1033">
+    <SummaryInformation Description="ADD Design page layout and publishing" Manufacturer="ADD Individual Solutions Ltd" />
+    <?include $(sys.SOURCEFILEDIR)install-policy.wxi?>
+    <!-- Same-version upgrades let successive pre-releases of one X.Y.Z replace each other
+         (MSI versions are numeric, so 1.2.3-rc.1 and 1.2.3-rc.2 are both 1.2.3). -->
+    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer version of ADD Design is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="AddDesignIcon.ico" SourceFile="$(var.IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="AddDesignIcon.ico" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/DanielPierre2023/add-design" />
+    <Property Id="ARPURLUPDATEINFO" Value="https://github.com/DanielPierre2023/add-design" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/DanielPierre2023/add-design/issues" />
+
+    <!-- Shared native setup UI, including install/uninstall completion. -->
+
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <Directory Id="CraftSuiteFolder" Name="ADD">
+        <Directory Id="INSTALLFOLDER" Name="ADD Design" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <Feature Id="Main" Title="ADD Design" Level="1">
+      <?if $(var.HasCraftFontLicences) = 1 ?>
+      <ComponentGroupRef Id="CraftFontLicences" />
+      <?endif?>
+      <ComponentGroupRef Id="AddDesignFiles" />
+      <ComponentGroupRef Id="CraftInstallerSettings" />
+    </Feature>
+    <!-- Shared full UI; app installation policy remains below. -->
+    <UIRef Id="CraftInstallerUI" />
+  </Package>
+
+  <Fragment>
+    <?if $(var.HasCraftFontLicences) = 1 ?>
+    <ComponentGroup Id="CraftFontLicences" Directory="INSTALLFOLDER">
+      <Files Include="$(var.DocsDir)\**" />
+    </ComponentGroup>
+    <?endif?>
+    <ComponentGroup Id="AddDesignFiles" Directory="INSTALLFOLDER">
+      <Component Id="AddDesignNotice">
+        <File Id="AddDesignNoticeFile" Source="$(var.BinDir)\NOTICE" KeyPath="yes" />
+      </Component>
+      <Component Id="AddDesignApp" Guid="729C53D9-BB9E-4751-9931-CA352BCA5ADC">
+        <File Id="AddDesignExe" Source="$(var.BinDir)\add-design.exe" KeyPath="yes">
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="ADD Design" Description="ADD Design page layout and publishing" WorkingDirectory="INSTALLFOLDER" Advertise="yes" Icon="AddDesignIcon.ico" IconIndex="0" />
+        </File>
+
+        <!-- .designcraft: ADD Design's own format; ADD Design is its default app. -->
+        <ProgId Id="AddDesign.Document" Description="ADD Design Document" Icon="AddDesignExe" IconIndex="0">
+          <Extension Id="designcraft" ContentType="application/x-designcraft">
+            <Verb Id="open" Command="Open" TargetFile="AddDesignExe" Argument="&quot;%1&quot;" />
+          </Extension>
+        </ProgId>
+        <!-- IDML: offered under "Open with", never forced as the default. -->
+        <ProgId Id="AddDesign.Idml" Description="IDML Document" Icon="AddDesignExe" IconIndex="0" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\AddDesign.Idml\shell\open\command" Value="&quot;[#AddDesignExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.idml\OpenWithProgids" Name="AddDesign.Idml" Value="" Type="string" />
+
+        <!-- "Open with" app list and the Run dialog (Win+R "add-design"). -->
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\add-design.exe" Name="FriendlyAppName" Value="ADD Design" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\add-design.exe\shell\open\command" Value="&quot;[#AddDesignExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\add-design.exe\SupportedTypes" Name=".designcraft" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\add-design.exe\SupportedTypes" Name=".idml" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\add-design.exe" Value="[#AddDesignExe]" Type="string" />
+      <RegistryValue Root="HKMU" Key="Software\ADD Design" Name="InstallDir" Value="[INSTALLFOLDER]" Type="string" />
+      </Component>
+
+      <Component Id="AddDesignCli">
+        <File Id="AddDesignCliExe" Source="$(var.BinDir)\add-design-cli.exe" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+</Wix>
